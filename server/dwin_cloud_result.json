@@ -1,0 +1,106 @@
+{
+  "createdAt": "2026-11-05T04:58:37.028Z",
+  "vender": "zcdkl123",
+  "venderId": 3884,
+  "productId": 7078,
+  "reused": true,
+  "product": {
+    "productName": "智慧养老多参数监护终端",
+    "productModel": "T5L-WIFI10-ELDER",
+    "deviceType": "1",
+    "connectType": 1,
+    "cpu": "T5L",
+    "remarks": "烟雾报警/光照/湿度/温度/人体识别；对接 MaixCAM 跌倒检测；云端变量区 0x2000/0x2100/0x2300/0x2450/0x2700"
+  },
+  "category": {
+    "catid": 28,
+    "path": [
+      "医疗行业"
+    ]
+  },
+  "points": [
+    {
+      "name": "烟雾数值",
+      "identifier": "smoke_num",
+      "addr": 9296,
+      "note": "烟雾数值（非 0/1 报警标志）",
+      "addrHex": "0x2450",
+      "CM_offset": 9296,
+      "CM_length": 1,
+      "CM_wr": 1,
+      "data_type": 1,
+      "result": "云端实际配置（2026-11-05 16:44 截图核对）"
+    },
+    {
+      "name": "环境温度",
+      "identifier": "temperature",
+      "addr": 8192,
+      "note": "整数摄氏度；需要一位小数请×10上报",
+      "addrHex": "0x2000",
+      "CM_offset": 8192,
+      "CM_length": 1,
+      "CM_wr": 1,
+      "data_type": 1,
+      "result": "云端实际配置（2026-11-05 16:44 截图核对）"
+    },
+    {
+      "name": "光照强度",
+      "identifier": "illuminance",
+      "addr": 9984,
+      "note": "整数 lux，0-65535",
+      "addrHex": "0x2700",
+      "CM_offset": 9984,
+      "CM_length": 1,
+      "CM_wr": 1,
+      "data_type": 1,
+      "result": "云端实际配置（2026-11-05 16:44 截图核对）"
+    },
+    {
+      "name": "环境湿度",
+      "identifier": "humidity",
+      "addr": 8448,
+      "note": "整数 %RH，0-100",
+      "addrHex": "0x2100",
+      "CM_offset": 8448,
+      "CM_length": 1,
+      "CM_wr": 1,
+      "data_type": 1,
+      "result": "云端实际配置（2026-11-05 16:44 截图核对）"
+    },
+    {
+      "name": "人体识别",
+      "identifier": "human_detect",
+      "addr": 8960,
+      "note": "0=无人 1=检测到人体",
+      "addrHex": "0x2300",
+      "CM_offset": 8960,
+      "CM_length": 1,
+      "CM_wr": 1,
+      "data_type": 1,
+      "result": "云端实际配置（2026-11-05 16:44 截图核对）"
+    }
+  ],
+  "apiInfo": {
+    "id": 7022,
+    "productId": 7078,
+    "productNo": "3884_28_7078",
+    "commandApi": "http://bridge.service.dwinhmi.com.cn/pushCommand",
+    "productToken": "26e5b2056646b0b2d581e9d2398ed84d",
+    "notifyType": "1",
+    "ipWhiteList": [
+      "175.13.120.8"
+    ],
+    "callback": "http://175.13.120.8:8901/cloud/callback",
+    "callbackToken": "",
+    "redisChannelHost": "",
+    "redisChannelPort": 0,
+    "redisChannelAccount": "",
+    "redisChannelAccountSalt": "",
+    "redisChannelAccountReuse": "",
+    "redisSendChannel": "",
+    "redisReceiveChannel": "",
+    "redisChannelAccountInfo": null,
+    "redisChannelAccountReuseProduct": null
+  },
+  "_note": "历史建产品结果。云端真实配置以 dwin_cloud_live.json 为准；points 字段已按 2026-11-05 16:44 截图更正。"
+}

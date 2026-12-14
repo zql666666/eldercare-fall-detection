@@ -1,0 +1,264 @@
+{
+  "doc": {
+    "code": 0,
+    "data": {
+      "id": 7078,
+      "productName": "智慧养老多参数监护终端",
+      "catid": 28,
+      "merchant_id": 3884,
+      "time": "2026-11-05 13:59:58",
+      "command": [
+        {
+          "id": 82745,
+          "productId": 7078,
+          "name": "烟雾报警",
+          "identifier": "smoke_alarm",
+          "address": 4105,
+          "length": 1,
+          "rule": {
+            "CM_offset": 1009,
+            "CM_length": 1,
+            "CM_wr": 0,
+            "data_type": 1,
+            "rule": [],
+            "compute": ""
+          },
+          "note": "0=正常 1=报警",
+          "createTime": 1793854662,
+          "updateTime": 1793854662
+        },
+        {
+          "id": 82746,
+          "productId": 7078,
+          "name": "环境温度",
+          "identifier": "temperature",
+          "address": 4106,
+          "length": 1,
+          "rule": {
+            "CM_offset": "100a",
+            "CM_length": 1,
+            "CM_wr": 0,
+            "data_type": 1,
+            "rule": [],
+            "compute": ""
+          },
+          "note": "整数摄氏度；需要一位小数请 ×10 上报",
+          "createTime": 1793854705,
+          "updateTime": 1793854705
+        },
+        {
+          "id": 82747,
+          "productId": 7078,
+          "name": "光照强度",
+          "identifier": "illuminance",
+          "address": 4107,
+          "length": 1,
+          "rule": {
+            "CM_offset": "100b",
+            "CM_length": 1,
+            "CM_wr": 0,
+            "data_type": 1,
+            "rule": [],
+            "compute": ""
+          },
+          "note": "整数 lux，0~65535",
+          "createTime": 1793854706,
+          "updateTime": 1793854706
+        },
+        {
+          "id": 82748,
+          "productId": 7078,
+          "name": "环境湿度",
+          "identifier": "humidity",
+          "address": 4108,
+          "length": 1,
+          "rule": {
+            "CM_offset": "100c",
+            "CM_length": 1,
+            "CM_wr": 0,
+            "data_type": 1,
+            "rule": [],
+            "compute": ""
+          },
+          "note": "整数 %RH，0~100",
+          "createTime": 1793854706,
+          "updateTime": 1793854706
+        },
+        {
+          "id": 82749,
+          "productId": 7078,
+          "name": "人体识别",
+          "identifier": "human_detect",
+          "address": 4109,
+          "length": 1,
+          "rule": {
+            "CM_offset": "100d",
+            "CM_length": 1,
+            "CM_wr": 0,
+            "data_type": 1,
+            "rule": [],
+            "compute": ""
+          },
+          "note": "0=无人 1=检测到人体",
+          "createTime": 1793854707,
+          "updateTime": 1793854707
+        }
+      ]
+    }
+  },
+  "points": {
+    "code": 0,
+    "data": [
+      {
+        "id": 82745,
+        "productId": 7078,
+        "name": "烟雾报警",
+        "identifier": "smoke_alarm",
+        "address": 4105,
+        "length": 1,
+        "rule": {
+          "CM_offset": "1009",
+          "CM_length": 1,
+          "CM_wr": 0,
+          "data_type": 1,
+          "rule": [],
+          "compute": ""
+        },
+        "note": "0=正常 1=报警",
+        "createTime": 1793854662,
+        "updateTime": 1793854662
+      },
+      {
+        "id": 82746,
+        "productId": 7078,
+        "name": "环境温度",
+        "identifier": "temperature",
+        "address": 4106,
+        "length": 1,
+        "rule": {
+          "CM_offset": "100a",
+          "CM_length": 1,
+          "CM_wr": 0,
+          "data_type": 1,
+          "rule": [],
+          "compute": ""
+        },
+        "note": "整数摄氏度；需要一位小数请 ×10 上报",
+        "createTime": 1793854705,
+        "updateTime": 1793854705
+      },
+      {
+        "id": 82747,
+        "productId": 7078,
+        "name": "光照强度",
+        "identifier": "illuminance",
+        "address": 4107,
+        "length": 1,
+        "rule": {
+          "CM_offset": "100b",
+          "CM_length": 1,
+          "CM_wr": 0,
+          "data_type": 1,
+          "rule": [],
+          "compute": ""
+        },
+        "note": "整数 lux，0~65535",
+        "createTime": 1793854706,
+        "updateTime": 1793854706
+      },
+      {
+        "id": 82748,
+        "productId": 7078,
+        "name": "环境湿度",
+        "identifier": "humidity",
+        "address": 4108,
+        "length": 1,
+        "rule": {
+          "CM_offset": "100c",
+          "CM_length": 1,
+          "CM_wr": 0,
+          "data_type": 1,
+          "rule": [],
+          "compute": ""
+        },
+        "note": "整数 %RH，0~100",
+        "createTime": 1793854706,
+        "updateTime": 1793854706
+      },
+      {
+        "id": 82749,
+        "productId": 7078,
+        "name": "人体识别",
+        "identifier": "human_detect",
+        "address": 4109,
+        "length": 1,
+        "rule": {
+          "CM_offset": "100d",
+          "CM_length": 1,
+          "CM_wr": 0,
+          "data_type": 1,
+          "rule": [],
+          "compute": ""
+        },
+        "note": "0=无人 1=检测到人体",
+        "createTime": 1793854707,
+        "updateTime": 1793854707
+      }
+    ]
+  },
+  "exportInfo": {
+    "code": 0,
+    "data": {
+      "smoke_alarm": {
+        "CM_offset": 4105,
+        "CM_length": 1,
+        "CM_wr": 0,
+        "data_type": 1,
+        "rule": [],
+        "compute": "",
+        "name": "烟雾报警",
+        "note": "0=正常 1=报警"
+      },
+      "temperature": {
+        "CM_offset": 4106,
+        "CM_length": 1,
+        "CM_wr": 0,
+        "data_type": 1,
+        "rule": [],
+        "compute": "",
+        "name": "环境温度",
+        "note": "整数摄氏度；需要一位小数请 ×10 上报"
+      },
+      "illuminance": {
+        "CM_offset": 4107,
+        "CM_length": 1,
+        "CM_wr": 0,
+        "data_type": 1,
+        "rule": [],
+        "compute": "",
+        "name": "光照强度",
+        "note": "整数 lux，0~65535"
+      },
+      "humidity": {
+        "CM_offset": 4108,
+        "CM_length": 1,
+        "CM_wr": 0,
+        "data_type": 1,
+        "rule": [],
+        "compute": "",
+        "name": "环境湿度",
+        "note": "整数 %RH，0~100"
+      },
+      "human_detect": {
+        "CM_offset": 4109,
+        "CM_length": 1,
+        "CM_wr": 0,
+        "data_type": 1,
+        "rule": [],
+        "compute": "",
+        "name": "人体识别",
+        "note": "0=无人 1=检测到人体"
+      }
+    }
+  }
+}

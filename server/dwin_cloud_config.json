@@ -1,0 +1,29 @@
+{
+  "steps": [],
+  "current": {
+    "code": 0,
+    "data": {
+      "id": 7022,
+      "productId": 7078,
+      "productNo": "",
+      "commandApi": "http://bridge.service.dwinhmi.com.cn/pushCommand",
+      "productToken": "26e5b2056646b0b2d581e9d2398ed84d",
+      "notifyType": "1",
+      "ipWhiteList": [
+        "175.13.120.8"
+      ],
+      "callback": "http://175.13.120.8:8901/cloud/callback",
+      "callbackToken": "",
+      "redisChannelHost": "",
+      "redisChannelPort": 0,
+      "redisChannelAccount": "",
+      "redisChannelAccountSalt": "",
+      "redisChannelAccountReuse": "",
+      "redisSendChannel": "",
+      "redisReceiveChannel": "",
+      "redisChannelAccountInfo": null,
+      "redisChannelAccountReuseProduct": null
+    }
+  },
+  "dry": true
+}

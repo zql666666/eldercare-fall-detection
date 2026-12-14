@@ -1,0 +1,242 @@
+{
+  "hosts": [
+    "update.memservice.dwinhmi.com.cn",
+    "tools.dwinhmi.com.cn",
+    "os.dwinhmi.com.cn",
+    "apiappful.iot.dwinhmi.com.cn",
+    "api.admin.dwinhmi.com.cn",
+    "api.bind.dwinhmi.com.cn"
+  ],
+  "mqtt": [
+    {
+      "file": "mqttws31.min.js",
+      "txt": "MQTT = function(u) "
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "MQTT_MESSAGE_TYPE: "
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "MQTT message type "
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "mqttVersion) "
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "mqttVersion) "
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "MQTT.Client\", a, b, c, h, e)"
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "mqtt\" != h ? \":\" + h : \"\") + \":\" + e + \":\""
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "mqttVersion ? new WebSocket(a, [\"mqttv3.1\"]) : new WebSocket(a, [\"mqtt\"])"
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "MQTT.Message(e)"
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "MQTT.Message(e.subarray(d, v))"
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "MQTT_MESSAGE_TYPE.code, f(g.INVALID_MQTT_MESSAGE_TYPE, [a.type]))"
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "MQTT_MESSAGE_TYPE.code, f(g.INVALID_MQTT_MESSAGE_TYPE, [a.type])) "
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "mqttVersion && !1 === this.connectOptions.mqttVersionExplicit) this._trace( \"Failed to connect V4, dropping back to V3\"), this.connectOptions.mqttVersion = 3, t"
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "mqtt\")"
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "mqttVersion: \"number\" "
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "mqttVersion || 3 > a.mqttVersion) throw Error(f(g.INVALID_ARGUMENT, [a.mqttVersion, \"connectOptions.mqttVersion\" ]))"
+    },
+    {
+      "file": "mqttws31.min.js",
+      "txt": "mqttVersion ? (a.mqttVersionExplicit = !1, a.mqttVersion = 4) : a.mqttVersionExplicit = !0"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.connect(this.host,this.port,n),this.Bus.$on(\"isConnected\"+n,function(t)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.subscribe(e.subscribe)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.connect(e.host,e.port,n)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.isConnected()&&this.MQTT.unsubscribe(this.subscribe)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.connect(this.host,this.port,e),this.Bus.$on(\"isConnected\"+e,function(e)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.subscribe(t.subscribe)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.connect(t.host,t.port,e)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.send(this.topic,this.msg),this.msg_send=this.msg+\"<br/>\"+this.msg_send):alert(this.$t(\"debug.not_connected_server\"))"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.isConnected()&&this.MQTT.unsubscribe(this.subscribe)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.Client(t,Number(e),n.toString())).connect("
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.Message(e)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT调试\""
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT debugging\""
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT=Ho,so.beforeEach(function(t,e,n)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.connect(this.host,this.port,n),this.Bus.$on(\"isConnected\"+n,function(t)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.subscribe(e.subscribe)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.connect(e.host,e.port,n)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.send(this.topic,o()(this.readJson)),t(\".send\").prepend(\"<div>（\"+this.newDate()+\"）<pre>\"+o()(this.readJson,null,4)+\"</pre></div>\")"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.send(this.topic,o()(r)),this.$forceUpdate(),t(\".send\").prepend(\"<div>（\"+this.newDate()+\"）<pre>\"+o()(r,null,4)+\"</pre></div>\")"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.isConnected()&&this.MQTT.unsubscribe(this.subscribe)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.connect(this.host,this.port,n),this.Bus.$on(\"isConnected\"+n,function(t)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.subscribe(e.subscribe)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.connect(e.host,e.port,n)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.send(this.topic,l):this.MQTT.send(this.topic,this.msg)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "MQTT.isConnected()&&this.MQTT.unsubscribe(this.subscribe)"
+    }
+  ],
+  "redis": [
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "generateRedisChannel\",n)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "deleteRedisChannel:function()"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "deleteRedisChannel\",e)"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redis回调\")])],1),t._v(\" \"),1==t.list.notifyType?n(\"el-form\","
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redisChannelAccount&&\"\"==t.list.redisChannelAccountReuse?n(\"div\",[n(\"el-button\","
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "deleteRedisChannel"
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redisChannelAccountInfo?n(\"el-form-item\","
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redisChannelHost))])]):t._e(),t._v(\" \"),null!==t.list.redisChannelAccountInfo?n(\"el-form-item\","
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redisChannelPort))])]):t._e(),t._v(\" \"),null!==t.list.redisChannelAccountInfo?n(\"div\","
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redisChannelAccountInfo.send_username))])]),t._v(\" \"),n(\"el-form-item\","
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redisChannelAccountInfo.send_password))])]),t._v(\" \"),n(\"el-form-item\","
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redisChannelAccountInfo.send_channel))])])],1),t._v(\" \"),n(\"div\","
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redisChannelAccountInfo.receive_username))])]),t._v(\" \"),n(\"el-form-item\","
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redisChannelAccountInfo.receive_password))])]),t._v(\" \"),n(\"el-form-item\","
+    },
+    {
+      "file": "app.3f5dedcbff138cdcc39d.js",
+      "txt": "redisChannelAccountInfo.receive_channel))])])],1)]):t._e()],1):t._e()],1)])]),t._v(\" \"),n(\"resetKey\","
+    }
+  ]
+}

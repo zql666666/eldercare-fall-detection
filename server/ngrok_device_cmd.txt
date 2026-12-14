@@ -1,0 +1,2 @@
+#  MaixCAM նִУ˳򼴿߹:
+echo http://judgingly-unhitched-envelope.ngrok-free.dev > /root/eldercare_server_url.txt

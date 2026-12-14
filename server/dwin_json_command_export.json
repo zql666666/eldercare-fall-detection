@@ -1,0 +1,52 @@
+{
+  "smoke_alarm": {
+    "CM_offset": 4105,
+    "CM_length": 1,
+    "CM_wr": 0,
+    "data_type": 1,
+    "rule": [],
+    "compute": "",
+    "name": "烟雾报警",
+    "note": "0=正常 1=报警"
+  },
+  "temperature": {
+    "CM_offset": 4106,
+    "CM_length": 1,
+    "CM_wr": 0,
+    "data_type": 1,
+    "rule": [],
+    "compute": "",
+    "name": "环境温度",
+    "note": "整数摄氏度；需要一位小数请 ×10 上报"
+  },
+  "illuminance": {
+    "CM_offset": 4107,
+    "CM_length": 1,
+    "CM_wr": 0,
+    "data_type": 1,
+    "rule": [],
+    "compute": "",
+    "name": "光照强度",
+    "note": "整数 lux，0~65535"
+  },
+  "humidity": {
+    "CM_offset": 4108,
+    "CM_length": 1,
+    "CM_wr": 0,
+    "data_type": 1,
+    "rule": [],
+    "compute": "",
+    "name": "环境湿度",
+    "note": "整数 %RH，0~100"
+  },
+  "human_detect": {
+    "CM_offset": 4109,
+    "CM_length": 1,
+    "CM_wr": 0,
+    "data_type": 1,
+    "rule": [],
+    "compute": "",
+    "name": "人体识别",
+    "note": "0=无人 1=检测到人体"
+  }
+}

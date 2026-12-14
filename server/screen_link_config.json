@@ -1,0 +1,128 @@
+{
+  "_note": "服务端联动模块配置。改这里就能改屏上变量地址/标识符，不用改代码。地址来源：dwin_cloud_live.json、DWIN_CLOUD_ADDR_PLAN.md、maixcam_deploy/dgus.py、PPT 变量地址映射表。",
+  "mainServer": "http://127.0.0.1:8800",
+  "listenPort": 8802,
+  "poll": {
+    "eventsSec": 1,
+    "snapshotSec": 1
+  },
+  "device": {
+    "_note": "迪文云下行 topic = /dw/1/rx/{venderId}/{catid}/{productId}/{serial}/{deviceId}/dgus 或 /json。serial 用真实设备序列号 deviceSerial，不是产品编号。",
+    "venderId": 3884,
+    "catid": 28,
+    "productId": 7078,
+    "serial": "781c3c826b5d",
+    "deviceId": "1_161910_BtIqBniH"
+  },
+  "transport": {
+    "_note": "mode: mqtt_rx(经迪文云下行到屏) | push_command(云端命令接口) | dry(只记录不发送, 用于离线验证)。alsoLocalQueue=true 时同时把指令压进主服务端 /api/hmi/write 队列供 MaixCAM 串口写屏；默认 false，避免与云下行双写同一地址。",
+    "mode": "mqtt_rx",
+    "alsoLocalQueue": false,
+    "camDeviceId": "cam-zql",
+    "sendDgusTopic": true,
+    "sendJsonTopic": true,
+    "timeoutSec": 8
+  },
+  "read": {
+    "_note": "【自动读取】和写入对称：每 intervalSec 秒主动 READ 一次全部 5 个数据点。mqttRx=true 走 MQTT /rx/.../json 发 {\"__command_type\":\"READ\",\"identifier\":\"\"}（抓包里真实存在的格式，无需白名单，不限频）；httpJsonCommand=true 时另按官方文档 pushCommand type=jsonCommand 补一次，但云端硬限频「单台设备每次请求间隔 120 秒」，故 httpIntervalSec 必须 >=120。sendDgusRead=true 同时发 DGUS 0x83 读变量帧。alsoReadBridge=true 时把 MQTT 桥接器 dwin_mqtt_state.json 里最近识别到的 /tx 数据点一并合进结果。",
+    "enabled": true,
+    "intervalSec": 5,
+    "waitSec": 2.5,
+    "timeoutSec": 10,
+    "sendDgusRead": true,
+    "combined": true,
+    "alsoReadBridge": true,
+    "mqttRx": true,
+    "httpJsonCommand": true,
+    "httpIntervalSec": 130,
+    "httpTimeoutSec": 8,
+    "points": [
+      {"identifier": "temperature", "addr": "0x2000", "key": "temp", "label": "环境温度", "unit": "℃"},
+      {"identifier": "humidity", "addr": "0x2100", "key": "humidity", "label": "环境湿度", "unit": "%RH"},
+      {"identifier": "human_detect", "addr": "0x2300", "key": "human_detect", "label": "人体识别", "unit": ""},
+      {"identifier": "smoke_num", "addr": "0x2450", "key": "smoke", "label": "烟雾数值", "unit": ""},
+      {"identifier": "illuminance", "addr": "0x2700", "key": "illuminance", "label": "光照强度", "unit": "lux"}
+    ]
+  },
+  "type": {
+    "_note": "跌倒警报时把屏上 type 写为 1，一次事件只写一次。addr=0x2800 来自 PPT「报警类型 0x2800」；同时把屏显示区的 0x1000 状态=2(报警)、0x1001 报警类型=1(跌倒)、0x0084 切到报警页一并写下，保证告警在迪文屏界面真的显示。skipJson=true 的点是屏本地显示地址，只走 /dgus 帧，不塞进云端 /json 命令避免未知标识符。minIntervalSec=30 与服务端 ALARM_REPEAT_SEC=30 对齐：同类跌倒写屏至少间隔 30 秒，配合 armed 装填位 + 事件ID 去重保证一次事件只写一次。复位三选一：/api/ack 确认报警(rearmOnAck)、手动点复位按钮、或击发满 autoRearmSec=30 秒自动复位，三者都走 rearm() 把 type/0x1000/0x1001/0x0084 一并归零，屏自动回主页；设 0 可关闭自动复位。",
+    "identifier": "type",
+    "addr": "0x2800",
+    "valueOnFall": 1,
+    "alsoWrite": [
+      {
+        "identifier": "alert_type",
+        "addr": "0x1001",
+        "value": 1,
+        "skipJson": true,
+        "note": "屏报警页类型，跌倒=1"
+      },
+      {
+        "identifier": "status",
+        "addr": "0x1000",
+        "value": 2,
+        "skipJson": true,
+        "note": "屏四态状态，2=报警"
+      },
+      {
+        "identifier": "page",
+        "addr": "0x0084",
+        "value": 1,
+        "skipJson": true,
+        "note": "DGUS 页面切换寄存器，1=报警页 PAGE_ALARM"
+      }
+    ],
+ "oncePerEvent": true,
+ "_minIntervalNote": "同类跌倒警报写屏最小间隔 30 秒（与 community_server.py 的 ALARM_REPEAT_SEC 一致）。手动复位/ack 提前复位后，30 秒内的新事件仍会被冷却拦下，避免反复写屏。",
+ "minIntervalSec": 30,
+ "_autoRearmNote": "跌倒击发后 30 秒自动复位（等价于自动点一次「复位联动」）。此值热加载，改完无需重启 8802；手动复位 / 主服务端 ack 仍可提前复位。",
+ "autoRearmSec": 30,
+ "rearmOnAck": true,
+ "writeOnRearm": true,
+ "valueOnRearm": 0,
+ "alsoWriteOnRearm": [
+  {
+   "identifier": "alert_type",
+   "addr": "0x1001",
+   "value": 0,
+   "skipJson": true,
+   "note": "屏报警类型归零（0=无）"
+  },
+  {
+   "identifier": "status",
+   "addr": "0x1000",
+   "value": 0,
+   "skipJson": true,
+   "note": "屏四态状态回正常（0=正常）"
+  },
+  {
+   "identifier": "page",
+   "addr": "0x0084",
+   "value": 0,
+   "skipJson": true,
+   "note": "DGUS 切回主页（0=PAGE_HOME）"
+  }
+ ]
+},
+  "fallEventToMain": {
+    "_note": "手动/模拟触发跌倒时，服务端补发一条 fall 事件到 8800 的 /api/report，让管理大屏的警示条、事件报表立刻显示紧急告警。真实 CAM 跌倒本来就在 8800 生成事件，不会重复发（只在 event_id=0 的手动触发时发）。事件带 simulated=true，主服务端跳过设备心跳，因此不会把 cam-zql 伪造成在线。",
+    "enabled": true,
+    "unit": "322室 zql",
+    "deviceId": "screen-link-sim"
+  },
+  "rtc": {
+    "_note": "服务端持续把当前时间下发到屏。地址严格对齐迪文云变量列表 2026-11-14 版：小时/分钟拆为十位/个位两个变量分别下发，年传完整 4 位，月地址 0x3010。板端 main.py 的 send_rtc_time 需关闭，避免双写。",
+    "intervalSec": 5,
+    "points": [
+      {"identifier": "hour1", "addr": "0x2850", "note": "小时十位 0-2"},
+      {"identifier": "hour2", "addr": "0x2975", "note": "小时个位 0-9"},
+      {"identifier": "minute1", "addr": "0x2900", "note": "分钟十位 0-5"},
+      {"identifier": "minute2", "addr": "0x2925", "note": "分钟个位 0-9"},
+      {"identifier": "year", "addr": "0x2950", "note": "年，完整 4 位（如 2026）"},
+      {"identifier": "month", "addr": "0x3010", "note": "月 1-12"},
+      {"identifier": "day", "addr": "0x3050", "note": "日 1-31"}
+    ]
+  },
+  "_warning": "重要实测结论(2026-11-11)：迪文云会把本模块发到 /dw/1/rx/... 的写操作回显到 /dw/1/tx/...，导致 dwin_mqtt_state.json 的 msgs/devices 凭空增长（A/B：开启下发12s=66条，停发16s=0条）。因此 msgs/devices 与 8800 的 unit.online 都不能证明真实屏在线。请用 POST /api/link/probe 做停发自检；静默窗口内仍收到上报才算真实设备数据。屏未上线时写屏帧仍会发出但无设备接收，属正常现象。",
+  "_warning2": "2026-11-11 09:45 实测：官方 pushCommand(type=jsonCommand) 读命令首次返回 code:0，随后同一设备立即再请求返回 10020「请求过于频繁，单台设备每次请求需间隔120秒」；乱填 token 返回 10002 认证信息错误；早前一次 10001 不能确定归因于 IP 白名单（同一出口 IP 后续可正常 code:0）。白名单要填公网出口 IP（当前 175.13.219.73，动态），不是 ipconfig 里的 10.68.96.110 私网地址。高频自动读取必须走 MQTT /rx json READ 通道。"
+}

@@ -1,0 +1,46 @@
+{
+  "_note": "以迪文云网页实际显示为准（2026-11-05 16:44 截图核对）。这是本项目云端配置的唯一真值源，其余脚本都从这里读。commandToken 为敏感信息，切勿外发。",
+  "verifiedAt": "2026-11-05 16:44",
+  "product": {
+    "name": "智慧养老多参数监护终端",
+    "productNo": "3884_28_7078",
+    "serial": "3884_28_7078",
+    "deviceSerial": "781c3c826b5d",
+    "deviceId": "1_161910_BtIqBniH",
+    "productId": 7078,
+    "venderId": 3884,
+    "catid": 28,
+    "categoryName": "医疗行业",
+    "workMode": "独立设备/WIFI透传",
+    "remarks": "烟雾报警/光照/湿度/温度/人体识别；对接 MaixCAM 跌倒检测"
+  },
+  "bin22": {
+    "_note": "22 文件必须按以下值修改，否则设备无法上网。产品编号是该系列产品的地址，不是单个产品地址。",
+    "0x0411": "0x00000f2c",
+    "0x0413": "0x001c",
+    "0x0414": "0x00001ba6"
+  },
+  "broker": {
+    "host": "47.99.38.207",
+    "port": 31884,
+    "path": "/mqtt",
+    "namespace": "/dw/1/tx/3884/28/7078/#",
+    "uplinkPrefix": "/dw/1/tx/3884/28/7078/PCUPLINK/"
+  },
+  "api": {
+    "commandApi": "http://bridge.service.dwinhmi.com.cn/pushCommand",
+    "commandToken": "26e5b2056646b0b2d581e9d2398ed84d",
+    "notifyType": "http回调",
+    "callback": "http://175.13.120.8:8901/cloud/callback",
+    "callbackToken": "",
+    "ipWhiteList": ["175.13.120.8"],
+    "listenPort": 8901
+  },
+  "points": [
+    {"name": "环境温度", "identifier": "temperature",  "addr": "0x2000", "addrDec": 8192, "length": 1, "dataType": "无符号整数", "rw": "读写", "key": "temp",         "unit": "℃",   "note": "整数摄氏度；需要一位小数请×10上报"},
+    {"name": "环境湿度", "identifier": "humidity",     "addr": "0x2100", "addrDec": 8448, "length": 1, "dataType": "无符号整数", "rw": "读写", "key": "humidity",     "unit": "%RH", "note": "整数 %RH，0-100"},
+    {"name": "人体识别", "identifier": "human_detect", "addr": "0x2300", "addrDec": 8960, "length": 1, "dataType": "无符号整数", "rw": "读写", "key": "human_detect", "unit": "",    "note": "0=无人 1=检测到人体"},
+    {"name": "烟雾数值", "identifier": "smoke_num",    "addr": "0x2450", "addrDec": 9296, "length": 1, "dataType": "无符号整数", "rw": "读写", "key": "smoke",        "unit": "",    "note": "烟雾数值（非 0/1 报警标志）"},
+    {"name": "光照强度", "identifier": "illuminance",  "addr": "0x2700", "addrDec": 9984, "length": 1, "dataType": "无符号整数", "rw": "读写", "key": "illuminance",  "unit": "lux", "note": "整数 lux，0-65535"}
+  ]
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>智慧养老 · 实时数据监控</title>
+<style>
+  :root{--bg:#F4F8F3;--card:#fff;--pri:#1F7A5C;--sec:#57A884;--light:#E3F0E8;--amb:#E2A23B;--dark:#23332C;--mut:#5E6F66;--red:#C0392B}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--dark);font-family:"Microsoft YaHei UI","Segoe UI",sans-serif;font-size:13px}
+  header{background:var(--pri);color:#fff;padding:14px 22px;display:flex;align-items:center;justify-content:space-between}
+  header h1{font-size:17px;margin:0;font-weight:700}
+  header .sub{font-size:12px;color:#DFF3E8;margin-top:3px}
+  #clock{font-family:Consolas,monospace;font-size:20px;color:#DFF3E8}
+  main{max-width:1080px;margin:18px auto;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--card);border:1px solid #DFE9E2;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(31,122,92,.06)}
+  .card.full{grid-column:1/-1}
+  h2{font-size:13px;margin:0 0 12px;color:var(--pri);letter-spacing:.5px;border-left:3px solid var(--sec);padding-left:8px}
+  h2.amber{border-left-color:var(--amb)}
+  .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #EDF2EE;font-size:12px}
+  .row:last-child{border-bottom:0}
+  .row span:first-child{color:var(--mut)}
+  .row b{font-weight:600}
+  .ok{color:var(--pri)} .bad{color:var(--red)} .warn{color:#8A6412} .mut{color:var(--mut)}
+  .verdict{margin-top:10px;background:var(--light);color:var(--pri);border-radius:7px;padding:9px 11px;font-size:12px;font-weight:600}
+  .verdict.warnbox{background:#FFF6E2;color:#8A6412}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .kpi{background:var(--light);border-radius:8px;padding:10px}
+  .kpi .lab{font-size:11px;color:var(--mut)}
+  .kpi .val{font:700 21px/1.3 Consolas,monospace;color:var(--pri);margin-top:3px}
+  .frame{font:11px/1.7 Consolas,monospace;background:#FBFCFB;border:1px solid #E8EFEA;border-radius:6px;padding:8px 10px;margin-top:9px;word-break:break-all;color:#4A5C52}
+  .frame.amber{background:#FCF3C4;border-color:#E6C34D;color:#6B5611}
+  .btns{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+  button{background:var(--pri);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+  button.amber{background:var(--amb)} button.sec{background:var(--sec)} button.gray{background:var(--mut)}
+  button:hover{filter:brightness(1.08)}
+  pre{margin:0;font:11px/1.75 Consolas,monospace;white-space:pre-wrap;color:#4A5C52;max-height:190px;overflow:auto}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700}
+  .pill.on{background:var(--light);color:var(--pri)} .pill.off{background:#FDECEA;color:var(--red)}
+  footer{text-align:center;color:var(--mut);font-size:11px;padding:16px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🌿 智慧养老监护 · 实时数据监控</h1><div class="sub" id="sub">正在连接联动服务…</div></div>
+  <div id="clock">--:--:--</div>
+</header>
+<main>
+  <section class="card">
+    <h2>链路状态（真实判定，不伪造数据）</h2>
+    <div id="link"></div>
+    <div class="verdict" id="verdict">—</div>
+  </section>
+  <section class="card">
+    <h2>实时获取的数据</h2>
+    <div class="grid" id="metrics"></div>
+    <div class="row" style="margin-top:10px"><span>房间</span><b id="room">—</b></div>
+  </section>
+  <section class="card full">
+    <h2 class="amber">自动读取 · 每 <span id="readInt">5</span> 秒主动 READ 一次（与写入对称）</h2>
+    <div id="readInfo"></div>
+    <div class="grid" id="readMetrics"></div>
+    <div class="frame amber" id="readReq">读取指令：—</div>
+  </section>
+  <section class="card">
+    <h2 class="amber">跌倒警报联动 · type = 1（一次事件只写一次）</h2>
+    <div id="fall"></div>
+    <div class="frame amber" id="fallFrame">帧：—</div>
+  </section>
+  <section class="card">
+    <h2>时间数据 · 服务端持续下发</h2>
+    <div id="rtc"></div>
+    <div class="frame" id="rtcFrame">帧：—</div>
+  </section>
+  <section class="card full">
+    <h2>事件日志</h2>
+    <pre id="logs">暂无日志</pre>
+    <div class="btns">
+      <button class="amber" onclick="act('/api/link/fall',{detail:'网页窗口模拟跌倒'})">🚨 模拟跌倒（大屏同步告警）</button>
+      <button class="sec" onclick="act('/api/link/rearm',{reason:'网页窗口复位'})">↺ 复位 · type=0</button>
+      <button onclick="act('/api/link/rtc/once',{})">🕒 立即下发时间</button>
+      <button class="sec" onclick="act('/api/link/read/once',{})">↻ 立即读取</button>
+      <button class="gray" onclick="act('/api/link/probe',{})">🔍 链路自检（停发 10 秒判定屏是否真在线）</button>
+    </div>
+  </section>
+</main>
+<footer>screen_link.py · 端口 8802 · 每 1 秒刷新 · 数据来自主服务端 8800 与迪文云 MQTT 桥接状态</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'—':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const hhmm = t => t ? new Date(t*1000).toLocaleTimeString('zh-CN',{hour12:false}) : '—';
+
+function row(k,v,cls){return `<div class="row"><span>${esc(k)}</span><b class="${cls||''}">${esc(v)}</b></div>`;}
+
+function render(s){
+  $('clock').textContent = new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  $('sub').textContent = `联动服务 127.0.0.1:${s.service.port} · 运行 ${s.service.uptime_sec}s · 下发模式 ${s.service.mode}`;
+  const c=s.cloud;
+  $('link').innerHTML =
+    row('主服务端 8800', s.service.main_ok?'✓ 已连接':'✗ '+(s.service.main_error||'断开'), s.service.main_ok?'ok':'bad') +
+    row('迪文云 Broker', c.connected?'✓ 可达（最近下行 '+(c.broker_reachable_now?'成功':'未验证')+'）':'✗ 未连接', c.connected?'ok':'bad') +
+    row('Broker 地址', c.broker,'mut') +
+    row('桥接订阅 / 云上行消息', (c.subscribed?'✓ 已订阅':'✗ 未订阅')+' · '+c.msgs+' 条',c.subscribed?'ok':'bad') +
+    row('云真实设备 / 本地在线房间', c.device_count+' 台 / '+c.local_online+' 个', c.real_data?'ok':'warn') +
+    row('入库数据点 / 状态文件年龄', c.saved_points+' 条 / '+(c.age_sec==null?'—':c.age_sec+' 秒前刷新'),'mut');
+  const pr=s.probe||{};
+  $('verdict').className='verdict'+(c.real_data?'':' warnbox');
+  $('verdict').textContent=(pr.running?'⏳ 自检进行中（暂停下发，约 16 秒） · ':'')+'结论：'+c.verdict;
+
+  const u=(s.units||[])[0]||{};
+  const items=[['temp','🌡 温度','℃'],['humidity','💧 湿度','%RH'],['smoke','💨 烟雾',''],
+               ['human_detect','🧍 人体',''],['illuminance','☀ 光照','lux'],['persons','👥 人数','人']];
+  $('metrics').innerHTML=items.map(([k,l,unit])=>
+    `<div class="kpi"><div class="lab">${l}</div><div class="val">${u[k]==null?'—':esc(u[k])+(unit?' '+unit:'')}</div></div>`).join('');
+  $('room').textContent=(u.unit||'—')+' · '+(u.online?'设备在线':'设备离线（下列为库中最后留存值，非实时）');
+  $('room').className=u.online?'ok':'warn';
+
+  // ---- 自动读取（服务端每几秒主动 READ 一次，不是被动等推送）----
+  const rd=s.read||{}, pts=(s.config||{}).read_points||[], rv=rd.values||{};
+  $('readInt').textContent=(s.config||{}).read_interval_sec||5;
+  const http=rd.http||{};
+  $('readInfo').innerHTML =
+    row('周期 / 累计轮次', ((s.config||{}).read_interval_sec||5)+' 秒 / '+(rd.count||0)+' 轮（成功 '+(rd.ok_count||0)+' / 失败 '+(rd.fail_count||0)+'）') +
+    row('最近一次读取', hhmm(rd.last_ts)+' · 耗时 '+(rd.last_duration_ms||0)+'ms · /tx 应答 '+((rd.last_result||{}).received||0)+' 条') +
+    row('本轮读到', (rd.replies||0)+' / '+pts.length+' 点', (rd.replies>0?'ok':'warn')) +
+    row('结论', rd.verdict||'—', (rd.replies>0?'ok':'warn')) +
+    row('官方 jsonCommand 补发（限频 120s）', '累计 '+(http.count||0)+' 次 · 最近 code='+esc(http.last_code==null?'—':http.last_code), 'mut');
+  $('readMetrics').innerHTML=pts.map(p=>{
+    const v=rv[p.identifier];
+    const at=v&&v.at?new Date(v.at).toLocaleTimeString('zh-CN',{hour12:false}):'无应答';
+    return `<div class="kpi"><div class="lab">${esc(p.label||p.identifier)} · ${esc(p.addr)}</div>`+
+      `<div class="val">${v==null?'—':esc(v.value)+(p.unit?' '+p.unit:'')}</div>`+
+      `<div class="lab">${esc(at)} · ${esc(v?v.source:'—')}</div></div>`;
+  }).join('')||'<div class="kpi"><div class="lab">未配置读取点</div></div>';
+  $('readReq').textContent='本轮 READ 报文：'+((rd.last_requests||[]).map(m=>m.payload).join('  |  ')||'—');
+
+  const f=s.fall, res=f.last_result||{}, rr=f.last_rearm_result||{};
+  const ar=s.auto_rearm||{}, arSec=ar.sec||0, arLeft=ar.remaining||0;
+  const arText = !ar.enabled ? '未启用（设 type.autoRearmSec=0 以外的值开启）'
+    : (f.armed ? `已启用 · 击发满 ${arSec} 秒自动复位`
+               : `约 ${arLeft} 秒后自动复位（共 ${arSec} 秒）`);
+  const rearmText = rr.written
+    ? `type=${rr.value} 已写 ${rr.points||0} 点 · ${rr.ok?'成功':'失败'} · ${hhmm(f.last_rearm_ts)} · ${esc(f.last_rearm_detail||'')}`
+    : `尚未复位（击发满 ${arSec||30} 秒自动复位，或点按钮立即把 type 写回 0，报警页/状态一并归零）`;
+  $('fall').innerHTML =
+    `<div class="row"><span>状态</span><b><span class="pill ${f.armed?'on':'off'}">${f.armed?'待命 · 未触发':'已击发 · type=1 已写入'}</span></b></div>` +
+    row('自动复位', arText, f.armed?'mut':'bad') +
+    row('触发次数 / 最近触发', f.fire_count+' 次 / '+hhmm(f.last_fire_ts)) +
+    row('触发来源', f.last_detail) +
+    row('变量地址', s.config.type_addr+' ('+s.config.type_identifier+')') +
+    row('复位写屏', rearmText, rr.written?(rr.ok?'ok':'bad'):'mut') +
+    row('最近下发结果', f.last_result?(res.ok?'成功':'失败：'+esc(res.error||'')):'尚未下发', f.last_result?(res.ok?'ok':'bad'):'mut');
+  $('fallFrame').textContent='触发帧：'+((f.last_frames||[]).slice(0,3).join(' ')||'—')+
+    '   |   复位帧：'+((f.last_rearm_frames||[]).slice(0,4).join(' ')||'—');
+
+  const r=s.rtc, v=r.last_values||{};
+  const hh=(v.hour1||0)*10+(v.hour2||0), mm=(v.minute1||0)*10+(v.minute2||0);
+  const vtext=Object.keys(v).length? `${v.year||0}-${String(v.month||0).padStart(2,'0')}-${String(v.day||0).padStart(2,'0')} ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`:'—';
+  $('rtc').innerHTML =
+    row('下发周期', s.config.rtc_interval_sec+' 秒') +
+    row('累计 / 成功 / 失败', `${r.count} / ${r.ok_count||0} / ${r.fail_count||0}`) +
+    row('最近下发', hhmm(r.last_ts)) +
+    row('当前下发值', vtext) +
+    row('RTC 地址', s.config.rtc_addrs.join(' ')) +
+    row('最近结果', r.last_result?(r.last_result.ok?'成功':'失败'):'—', r.last_result?(r.last_result.ok?'ok':'bad'):'mut');
+  $('rtcFrame').textContent='帧：'+((r.last_frames||[]).slice(0,5).join(' ')||'—');
+
+  $('logs').textContent=(s.logs||[]).slice(-10).map(e=>`${e.time} [${e.level}] ${e.msg}`).join('\n')||'暂无日志';
+}
+
+async function tick(){
+  try{ const r=await fetch('/api/monitor/snapshot',{cache:'no-store'}); render(await r.json()); }
+  catch(e){ $('sub').textContent='联动服务不可用：'+e.message+'（请先运行 screen_link.py）'; }
+}
+async function act(path,body){
+  try{ await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); tick(); }
+  catch(e){ alert('请求失败：'+e.message); }
+}
+setInterval(tick,1000); tick();
+</script>
+</body>
+</html>

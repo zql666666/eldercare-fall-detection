@@ -1,0 +1,353 @@
+{
+  "startedAt": "2026-11-20T00:41:05.900Z",
+  "product": {
+    "productId": 7078,
+    "venderId": 3884,
+    "catid": 28
+  },
+  "topic": "/dw/1/tx/3884/28/7078/#",
+  "connected": true,
+  "subscribed": true,
+  "msgs": 19303,
+  "points": 2713,
+  "reported": 898,
+  "devices": {
+    "1_161910_BtIqBniH": {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "points": 2713,
+      "lastSeen": "2026-11-20T01:26:36.620Z"
+    }
+  },
+  "lastPayloads": [
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "illuminance",
+          "addr": 9984,
+          "value": 87
+        }
+      ],
+      "at": "2026-11-20T01:26:36.620Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "smoke_num",
+          "addr": 9296,
+          "value": 254
+        }
+      ],
+      "at": "2026-11-20T01:26:36.587Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "human_detect",
+          "addr": 8960,
+          "value": 1
+        }
+      ],
+      "at": "2026-11-20T01:26:36.586Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "humidity",
+          "addr": 8448,
+          "value": 41
+        }
+      ],
+      "at": "2026-11-20T01:26:36.547Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "temperature",
+          "addr": 8192,
+          "value": 20
+        }
+      ],
+      "at": "2026-11-20T01:26:36.500Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "smoke_num",
+          "addr": 9296,
+          "value": 254
+        }
+      ],
+      "at": "2026-11-20T01:26:31.438Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "illuminance",
+          "addr": 9984,
+          "value": 96
+        }
+      ],
+      "at": "2026-11-20T01:26:31.405Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "human_detect",
+          "addr": 8960,
+          "value": 1
+        }
+      ],
+      "at": "2026-11-20T01:26:31.375Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "humidity",
+          "addr": 8448,
+          "value": 42
+        }
+      ],
+      "at": "2026-11-20T01:26:31.344Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "temperature",
+          "addr": 8192,
+          "value": 20
+        }
+      ],
+      "at": "2026-11-20T01:26:31.295Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "illuminance",
+          "addr": 9984,
+          "value": 86
+        }
+      ],
+      "at": "2026-11-20T01:26:26.466Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "smoke_num",
+          "addr": 9296,
+          "value": 253
+        }
+      ],
+      "at": "2026-11-20T01:26:26.432Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "human_detect",
+          "addr": 8960,
+          "value": 1
+        }
+      ],
+      "at": "2026-11-20T01:26:26.400Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "temperature",
+          "addr": 8192,
+          "value": 20
+        }
+      ],
+      "at": "2026-11-20T01:26:26.359Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "humidity",
+          "addr": 8448,
+          "value": 41
+        }
+      ],
+      "at": "2026-11-20T01:26:26.282Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "smoke_num",
+          "addr": 9296,
+          "value": 254
+        }
+      ],
+      "at": "2026-11-20T01:26:21.492Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "illuminance",
+          "addr": 9984,
+          "value": 87
+        }
+      ],
+      "at": "2026-11-20T01:26:21.463Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "human_detect",
+          "addr": 8960,
+          "value": 1
+        }
+      ],
+      "at": "2026-11-20T01:26:21.462Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "humidity",
+          "addr": 8448,
+          "value": 40
+        }
+      ],
+      "at": "2026-11-20T01:26:21.432Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "temperature",
+          "addr": 8192,
+          "value": 20
+        }
+      ],
+      "at": "2026-11-20T01:26:21.394Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "illuminance",
+          "addr": 9984,
+          "value": 87
+        }
+      ],
+      "at": "2026-11-20T01:26:17.717Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "smoke_num",
+          "addr": 9296,
+          "value": 256
+        }
+      ],
+      "at": "2026-11-20T01:26:17.629Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "human_detect",
+          "addr": 8960,
+          "value": 1
+        }
+      ],
+      "at": "2026-11-20T01:26:16.603Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "humidity",
+          "addr": 8448,
+          "value": 40
+        }
+      ],
+      "at": "2026-11-20T01:26:16.543Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "temperature",
+          "addr": 8192,
+          "value": 20
+        }
+      ],
+      "at": "2026-11-20T01:26:16.506Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "illuminance",
+          "addr": 9984,
+          "value": 114
+        }
+      ],
+      "at": "2026-11-20T01:26:11.516Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "smoke_num",
+          "addr": 9296,
+          "value": 254
+        }
+      ],
+      "at": "2026-11-20T01:26:11.461Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "human_detect",
+          "addr": 8960,
+          "value": 1
+        }
+      ],
+      "at": "2026-11-20T01:26:11.401Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "humidity",
+          "addr": 8448,
+          "value": 40
+        }
+      ],
+      "at": "2026-11-20T01:26:11.369Z"
+    },
+    {
+      "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+      "items": [
+        {
+          "ident": "temperature",
+          "addr": 8192,
+          "value": 20
+        }
+      ],
+      "at": "2026-11-20T01:26:11.297Z"
+    }
+  ]
+}

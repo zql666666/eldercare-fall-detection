@@ -1,0 +1,39 @@
+{
+  "startedAt": "2026-11-20T00:41:06.875Z",
+  "product": {
+    "productId": 7078,
+    "venderId": 3884,
+    "catid": 28
+  },
+  "broker": "ws://47.99.38.207:31884/mqtt",
+  "topicPrefix": "/dw/1/tx/3884/28/7078/PCUPLINK/",
+  "server": "http://127.0.0.1:8800",
+  "pollSec": 10,
+  "pushSec": 30,
+  "connected": true,
+  "published": 378,
+  "lastPush": "2026-11-20T01:29:39.565Z",
+  "users": [
+    {
+      "user_id": "322室 zql",
+      "name": "zql",
+      "device_id": "PC_caa8f805",
+      "topic": "/dw/1/tx/3884/28/7078/PCUPLINK/PC_caa8f805/json",
+      "online": false,
+      "device_count": 14,
+      "points": 10,
+      "at": "2026-11-20T01:29:39.565Z"
+    },
+    {
+      "user_id": "未分配",
+      "name": "未分配",
+      "device_id": "PC_ab1239c4",
+      "topic": "/dw/1/tx/3884/28/7078/PCUPLINK/PC_ab1239c4/json",
+      "online": false,
+      "device_count": 1,
+      "points": 1,
+      "at": "2026-11-20T01:29:39.565Z"
+    }
+  ],
+  "lastError": null
+}

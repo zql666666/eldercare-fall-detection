@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>颐养社区 · 统一监护中心</title>
+<style>
+  :root{
+    --cream:#FFF9F2; --card:#FFFFFF; --ink:#4A3B32; --ink2:#8A7466;
+    --teal:#3E8E7E; --teal-d:#2F6E62;
+    --ok:#5BAE6F; --ok-bg:#EAF7EC;
+    --warn:#D98324; --warn-bg:#FDF3E3;
+    --bad:#D64545; --bad-bg:#FBEAEA;
+    --line:#F0E4D8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  /* ---------- 背景层设置 ---------- */
+  body{
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    background-color:var(--cream); color:var(--ink); min-height:100vh;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('/static/img/park.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15;
+    z-index: -2;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(255, 249, 242, 0.6);
+    z-index: -1;
+  }
+
+  /* ---------- 顶部横幅 ---------- */
+  .banner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 44px;
+    background:linear-gradient(120deg,rgba(255,232,214,0.9) 0%,rgba(255,246,234,0.9) 55%,rgba(253,239,220,0.9) 100%);
+    border-bottom:1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .banner .brand{display:flex; align-items:center; gap:20px;}
+  .brand .logo{
+    width:76px;height:76px;border-radius:50%;
+    background:#fff;box-shadow:0 4px 14px rgba(217,131,36,.18);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .brand .logo img{width:88%;height:88%;object-fit:contain;}
+  .brand h1{font-size:34px; letter-spacing:2px; color:var(--teal-d);}
+  .brand p{font-size:16px;color:var(--ink2);margin-top:6px;letter-spacing:1px;}
+  .banner .art{height:118px;width:auto;border-radius:22px;
+    box-shadow:0 6px 18px rgba(0,0,0,.08); object-fit:cover;}
+  .clock{font-size:20px;color:var(--ink2);margin-left:26px;white-space:nowrap; font-weight:bold;}
+
+  /* ---------- 警示条 ---------- */
+  #alerts{padding:0 44px;}
+  .alert-bar{
+    margin-top:18px;border-radius:16px;padding:14px 22px;
+    background:var(--bad-bg);border:1px solid #F2C6C6;
+    display:flex;flex-direction:column;gap:10px;
+    box-shadow: 0 4px 12px rgba(214, 69, 69, 0.1);
+  }
+  .alert-item{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .alert-item .tag{
+    background:var(--bad);color:#fff;border-radius:999px;
+    padding:4px 16px;font-size:16px;font-weight:bold;white-space:nowrap;
+  }
+  .alert-item.warn .tag{background:var(--warn);}
+  .alert-item .msg{font-size:18px;}
+  .alert-item .t{color:var(--ink2);font-size:14px;}
+
+  /* ---------- 按钮 ---------- */
+  .btn{
+    border:none;border-radius:999px;padding:6px 18px;cursor:pointer;
+    font-size:14px;font-weight:bold;letter-spacing:1px; transition:.15s;
+  }
+  .btn-ack{background:var(--teal);color:#fff;}
+  .btn-ack:hover{background:var(--teal-d);}
+  .btn-all{background:#fff;color:var(--teal-d);border:1px solid var(--teal); padding:8px 22px;}
+  .btn-all:hover{background:var(--ok-bg);}
+  .btn-plain{background:rgba(255,255,255,.9);color:var(--teal-d);border:1px solid var(--line);padding:6px 14px;font-size:13px;}
+  .btn-plain:hover{border-color:var(--teal);}
+
+  /* ---------- 报表布局 ---------- */
+  .wrap{padding:26px 44px 10px;}
+  .sec-title{font-size:22px;margin:10px 0 16px;color:var(--teal-d);letter-spacing:1px; font-weight:bold;}
+  .sec-sub{font-size:13px;color:var(--ink2);font-weight:normal;margin-left:12px;letter-spacing:0;}
+
+  .table-container {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 10px 20px;
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 20px rgba(74,59,50,.08);
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th {
+    background: #FFF4E8; color: var(--teal-d); padding: 16px 12px;
+    font-weight: bold; border-bottom: 2px solid #EAD6C4; white-space: nowrap;
+  }
+  td { padding: 14px 12px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink); }
+  tr:hover td { background: rgba(255, 255, 255, 0.9); }
+  tr.clickable{cursor:pointer;}
+  tr.clickable:hover td{background:#FFF7EC;}
+
+  /* ---------- 状态标签与图标 ---------- */
+  .pill{font-size:14px;border-radius:999px;padding:4px 12px;font-weight:bold; display:inline-block;}
+  .pill.normal{background:var(--ok-bg);color:var(--ok);}
+  .pill.warn{background:var(--warn-bg);color:var(--warn);}
+  .pill.critical{background:var(--bad-bg);color:var(--bad);}
+  .state-txt { font-weight: bold; font-size: 15px; }
+  .state-0 { color: var(--ok); }
+  .state-1 { color: var(--teal); }
+  .state-2 { color: var(--bad); }
+  .state-3 { color: var(--ink2); }
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;}
+  .dot.on{background:var(--ok);} .dot.off{background:#C9B8A8;}
+  .empty{color:#C9B8A8; text-align: center; padding: 20px;}
+  .ev-chip{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:bold;white-space:nowrap;}
+  .chip-critical{background:var(--bad-bg);color:var(--bad);}
+  .chip-warn{background:var(--warn-bg);color:var(--warn);}
+  .chip-info{background:#EEF5F0;color:var(--teal);}
+  .acked{opacity:.5;}
+
+  /* ---------- 用户列表 + 设备详情（本次新增） ---------- */
+  .monitor-grid{
+    display:grid; grid-template-columns: 320px minmax(0,1fr); gap:20px;
+    margin-bottom: 30px; align-items:start;
+  }
+  .panel{
+    background:rgba(255,255,255,.88); backdrop-filter:blur(10px);
+    border:1px solid var(--line); border-radius:16px;
+    box-shadow:0 4px 20px rgba(74,59,50,.08); overflow:hidden;
+  }
+  .panel-head{
+    padding:16px 18px; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:linear-gradient(180deg,#FFF8EE,#FFFDF9);
+  }
+  .panel-head h3{font-size:17px;color:var(--teal-d);letter-spacing:1px;}
+  .panel-head .cnt{font-size:13px;color:var(--ink2);white-space:nowrap;}
+  .user-tools{padding:12px 14px; display:flex; gap:8px; flex-wrap:wrap; border-bottom:1px solid var(--line);}
+  .user-tools input[type="search"]{
+    flex:1 1 160px; min-width:0; padding:9px 14px; border:1px solid var(--line);
+    border-radius:999px; font-size:14px; background:#fff; color:var(--ink); outline:none;
+  }
+  .user-tools input[type="search"]:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(62,142,126,.15);}
+  .user-tools select{
+    padding:8px 10px; border:1px solid var(--line); border-radius:999px;
+    font-size:13px; background:#fff; color:var(--ink); cursor:pointer;
+  }
+  #userList{max-height:520px; overflow-y:auto; padding:10px;}
+  #userList::-webkit-scrollbar{width:8px;}
+  #userList::-webkit-scrollbar-thumb{background:#E7D7C6;border-radius:8px;}
+  .user-card{
+    border:1px solid var(--line); border-radius:14px; padding:13px 14px; margin-bottom:10px;
+    cursor:pointer; background:#fff; transition:.15s;
+  }
+  .user-card:hover{border-color:var(--teal); transform:translateY(-1px);}
+  .user-card.sel{border:2px solid var(--teal); background:#F3FAF7; box-shadow:0 2px 10px rgba(62,142,126,.14);}
+  .uc-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .uc-name{font-size:16px;font-weight:bold;color:var(--ink);}
+  .uc-room{font-size:12px;color:var(--ink2);margin-left:6px;}
+  .uc-meta{font-size:12px;color:var(--ink2);margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;}
+  .uc-vals{font-size:13px;color:var(--ink);margin-top:9px;display:flex;gap:12px;flex-wrap:wrap;}
+  .uc-vals b{color:var(--teal-d);}
+
+  .detail-body{padding:18px 20px 22px;}
+  .d-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+  .d-name{font-size:24px;font-weight:bold;color:var(--teal-d);}
+  .d-sub{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.7;}
+  .d-actions{display:flex;gap:8px;flex-wrap:wrap;}
+
+  .cloud-strip{
+    display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 18px;
+    padding:11px 14px; border:1px solid var(--line); border-radius:12px; background:#FBF7F1;
+  }
+  .cloud-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);}
+  .cloud-item b{color:var(--ink);font-weight:bold;}
+  .badge{font-size:12px;border-radius:999px;padding:3px 10px;font-weight:bold;}
+  .badge.ok{background:var(--ok-bg);color:var(--ok);}
+  .badge.off{background:#F0EAE3;color:var(--ink2);}
+  .badge.warn{background:var(--warn-bg);color:var(--warn);}
+
+  .block-title{font-size:15px;font-weight:bold;color:var(--teal-d);margin:18px 0 10px;
+    display:flex;align-items:center;gap:8px;}
+  .block-title::before{content:"";width:4px;height:15px;border-radius:3px;background:var(--teal);}
+
+  .metric-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:12px;}
+  .metric-tile{
+    border:1px solid var(--line); border-radius:14px; padding:13px 14px; background:#fff;
+    box-shadow:0 2px 8px rgba(74,59,50,.05);
+  }
+  .metric-tile.alarm{border-color:#F0B4B4;background:#FFF6F6;}
+  .metric-tile.warning{border-color:#F0D3A4;background:#FFFAF1;}
+  .mt-label{font-size:13px;color:var(--ink2);display:flex;justify-content:space-between;gap:6px;}
+  .mt-label .addr{font-size:11px;color:#B7A596;}
+  .mt-value{font-size:25px;font-weight:bold;color:var(--teal-d);margin-top:8px;line-height:1.2;}
+  .mt-value.null{color:#C9B8A8;font-size:20px;}
+  .mt-value.alarm{color:var(--bad);} .mt-value.warning{color:var(--warn);}
+  .mt-unit{font-size:13px;font-weight:normal;color:var(--ink2);margin-left:3px;}
+  .mt-foot{font-size:11px;color:var(--ink2);margin-top:6px;min-height:14px;}
+  .spark{width:100%;height:36px;display:block;margin-top:6px;}
+
+  .device-list{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px;}
+  .device-card{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;}
+  .dc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .dc-id{font-family:Consolas,monospace;font-size:14px;font-weight:bold;color:var(--ink);word-break:break-all;}
+  .dc-tags{font-size:11px;color:var(--ink2);margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;}
+  .dc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px;margin-top:10px;
+    padding-top:10px;border-top:1px dashed var(--line);font-size:12px;}
+  .dc-grid span{color:var(--ink2);} .dc-grid b{color:var(--ink);font-weight:bold;}
+
+  .mini-events{display:flex;flex-direction:column;gap:8px;}
+  .mini-ev{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;
+    padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;}
+  .mini-ev .t{color:var(--ink2);font-size:12px;white-space:nowrap;}
+  .mini-ev .msg{flex:1;min-width:160px;}
+
+  /* ---------- 底部 ---------- */
+  footer{margin-top:10px;text-align:center;padding:0 0 34px;}
+  footer p{margin-top:14px;color:var(--ink2);font-size:15px;letter-spacing:3px; font-weight: bold;}
+
+  @media (max-width:1100px){
+    .monitor-grid{grid-template-columns:1fr;}
+    #userList{max-height:260px;}
+  }
+  @media (max-width:760px){
+    .banner{padding:18px 20px;} .banner .art{display:none;}
+    .wrap,.events,#alerts{padding-left:20px;padding-right:20px;}
+    .events{margin-left:20px;margin-right:20px;}
+    .brand h1{font-size:24px;} .clock{font-size:15px;}
+  }
+
+  /* ---------- 报表工具条（搜索 / 筛选） ---------- */
+  .report-toolbar{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:0 0 14px; }
+  .report-toolbar input[type="search"]{
+    flex:1 1 280px; min-width:200px; padding:11px 16px; border:1px solid var(--line);
+    border-radius:999px; font-size:15px; background:rgba(255,255,255,.85); color:var(--ink); outline:none;
+  }
+  .report-toolbar input[type="search"]:focus{ border-color:var(--teal); box-shadow:0 0 0 3px rgba(62,142,126,.15); }
+  .report-toolbar select{
+    padding:10px 14px; border:1px solid var(--line); border-radius:999px;
+    font-size:15px; background:rgba(255,255,255,.85); color:var(--ink); cursor:pointer;
+  }
+  .ev-summary{ font-size:14px; color:var(--ink2); margin-left:auto; white-space:nowrap; }
+
+  /* ---------- 可排序表头 ---------- */
+  th.sortable{ cursor:pointer; user-select:none; }
+  th.sortable:hover{ background:#FBEAD6; }
+  .arrow{ font-size:11px; color:var(--ink2); margin-left:2px; }
+  th.sortable.sorted .arrow{ color:var(--teal-d); }
+
+  /* ---------- 分页 ---------- */
+  .pager{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:16px 2px 4px; }
+  .pager .pg{
+    min-width:38px; height:38px; padding:0 12px; border:1px solid var(--line);
+    border-radius:10px; background:#fff; color:var(--ink); font-size:14px; cursor:pointer; transition:.15s;
+  }
+  .pager .pg:hover:not(:disabled):not(.cur){ border-color:var(--teal); color:var(--teal-d); }
+  .pager .pg.cur{ background:var(--teal); color:#fff; border-color:var(--teal); font-weight:bold; }
+  .pager .pg:disabled{ opacity:.4; cursor:not-allowed; }
+  .pager .pg-ellipsis{ padding:0 4px; color:var(--ink2); }
+
+  /* ---------- CAM 实时监控弹窗 ---------- */
+  .cam-modal{
+    position:fixed; inset:0; z-index:999; display:none;
+    align-items:center; justify-content:center;
+    background:rgba(46,34,26,.58);
+  }
+  .cam-modal.on{ display:flex; }
+  .cam-box{
+    width:min(940px,94vw); background:var(--card); border-radius:18px;
+    box-shadow:0 26px 64px rgba(0,0,0,.3); overflow:hidden; border:1px solid var(--line);
+  }
+  .cam-head{
+    display:flex; align-items:center; gap:12px; padding:14px 18px;
+    border-bottom:1px solid var(--line); font-size:16px; font-weight:bold; color:var(--ink);
+  }
+  .cam-head .sp{ margin-left:auto; }
+  .cam-x{
+    width:34px; height:34px; border-radius:10px; border:1px solid var(--line);
+    background:#fff; cursor:pointer; font-size:15px; color:var(--ink); line-height:1;
+  }
+  .cam-x:hover{ border-color:var(--bad); color:var(--bad); }
+  .cam-stage{
+    background:#17110D; min-height:260px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cam-stage img{ max-width:100%; max-height:min(70vh,620px); display:block; }
+  .cam-stage .cam-hint{ color:#B9A896; font-size:14px; padding:40px 20px; text-align:center; }
+  .cam-foot{
+    padding:10px 18px; font-size:13px; color:var(--ink2);
+    border-top:1px solid var(--line); display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .cam-live{ display:inline-flex; align-items:center; gap:6px; }
+  .cam-live .dot{ width:9px; height:9px; border-radius:50%; background:var(--bad); }
+  .dc-cam-btn{ margin-top:10px; }
+  .btn-cam{ background:var(--teal); color:#fff; border:none; }
+  .btn-cam:hover{ background:var(--teal-d); }
+  /* ---------- 实时监控已改为「点击用户卡片」弹窗，见 .cam-* / #camModal ---------- */
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="brand">
+    <div class="logo"><img src="/static/img/logo.png" alt="logo"></div>
+    <div>
+      <h1>颐养社区 · 统一监护中心</h1>
+      <p>跌倒监测 · 烟雾报警 · 温度守护 —— 让每一位长者安心生活</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;">
+    <div class="clock" id="clock"></div>
+    <img class="art" src="/static/img/grandma_cat.png" alt="温馨陪伴">
+  </div>
+</header>
+
+<div id="alerts"></div>
+<div id="linkAlert" style="padding:0 44px;"></div>
+
+<main class="wrap">
+  <!-- ============ 迪文屏联动：自动读取 / 跌倒告警 / 时间下发 ============ -->
+  <div class="sec-title">📟 迪文屏联动 · 自动读取 / 跌倒警报 / 时间下发
+    <span class="sec-sub">数据来自 8802 联动服务，每 2 秒刷新 · CAM 状态以设备在线为准</span>
+  </div>
+  <section class="panel" style="margin-bottom:30px;">
+    <div class="panel-head">
+      <h3>实时链路与告警联动</h3>
+      <span class="cnt" id="linkTime">—</span>
+    </div>
+    <div class="detail-body">
+      <div class="cloud-strip" style="margin-top:0;flex-wrap:wrap;gap:10px;">
+        <span class="cloud-item">🔄 自动读取 <b id="linkReadCycle">—</b></span>
+        <span class="cloud-item">📥 本轮读到 <b id="linkReadHit">—</b></span>
+        <span class="cloud-item">🕒 时间下发 <b id="linkRtc">—</b></span>
+        <span class="cloud-item">🚨 跌倒联动 <b id="linkFall">—</b></span>
+        <span class="cloud-item">📷 CAM <b id="linkCam">—</b></span>
+        <span class="d-actions" style="margin-left:auto;">
+          <button class="btn" style="background:#D64545;color:#fff;" onclick="linkAct('/api/link/fall',{detail:'管理大屏触发跌倒警报'})">🚨 触发跌倒警报</button>
+          <button class="btn" style="background:#E08A1E;color:#fff;" onclick="demoAlert('smoke')">💨 烟雾警报 · type=2</button>
+          <button class="btn" style="background:#C9531E;color:#fff;" onclick="demoAlert('temp')">🌡️ 温度警报 · type=3</button>
+          <button class="btn btn-plain" onclick="linkAct('/api/link/rearm',{reason:'管理大屏复位'})">↺ 复位联动 · type=0</button>
+          <button class="btn btn-plain" onclick="linkAct('/api/link/read/once',{})">↻ 立即读取</button>
+          <button class="btn btn-plain" onclick="linkAct('/api/link/rtc/once',{})">🕒 下发时间</button>
+        </span>
+      </div>
+      <div id="linkValues" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0;"></div>
+      <div id="linkNote" style="font-size:13px;color:var(--ink2);line-height:1.75;"></div>
+      <div id="linkFrames" style="font:12px/1.7 Consolas,monospace;background:#FFF9F2;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:10px;word-break:break-all;color:#8A7466;"></div>
+    </div>
+  </section>
+  <!-- ============ 语音对话记录 ============ -->
+  <div class="sec-title">🎙️ 语音对话记录 <span class="sec-sub">老人与 AI 的实时问答，落盘保存 · 每 3 秒刷新</span></div>
+  <section class="panel" style="margin-bottom:30px;">
+    <div class="panel-head">
+      <h3>最近对话</h3>
+      <span class="cnt" id="dlgCount">—</span>
+    </div>
+    <div class="detail-body">
+      <div id="dialogList" style="max-height:260px;overflow:auto;line-height:1.9;">
+        <div class="empty">暂无语音对话记录 🌿</div>
+      </div>
+    </div>
+  </section>
+  <!-- ============ 用户列表 + 设备详情 ============ -->
+  <div class="sec-title">👥 用户设备监控 <span class="sec-sub">点击左侧用户，查看其名下每台设备的全部数值</span></div>
+  <div class="monitor-grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h3>用户列表</h3>
+        <span class="cnt" id="userCount">—</span>
+      </div>
+      <div class="user-tools">
+        <input type="search" id="userSearch" placeholder="🔍 搜索姓名 / 房间 / 设备号" oninput="renderUsers()">
+        <select id="userFilter" onchange="renderUsers()">
+          <option value="all">全部状态</option>
+          <option value="online">仅在线</option>
+          <option value="critical">紧急</option>
+          <option value="warn">注意</option>
+        </select>
+      </div>
+      <div id="userList"><div class="empty">正在读取用户数据…</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>设备数值详情</h3>
+        <span class="cnt" id="detailTime"></span>
+      </div>
+      <div class="detail-body" id="userDetail">
+        <div class="empty">请从左侧选择一个用户 🌿</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 云端数据留存 ============ -->
+  <div class="sec-title">☁️ 云端数据留存 <span class="sec-sub">回调 / MQTT 收到的每个数据点都落库，可导出 CSV</span></div>
+  <section class="panel" style="margin-bottom:30px;">
+    <div class="panel-head">
+      <h3>数据留存概览</h3>
+      <span class="cnt" id="cloudSaveSummary">—</span>
+    </div>
+    <div class="detail-body">
+      <div class="cloud-strip" style="margin-top:0">
+        <span class="cloud-item">💾 已存数据点 <b id="cloudSaved">0</b> 条</span>
+        <span class="cloud-item">🕒 最近写入 <b id="cloudLast">—</b></span>
+        <span class="cloud-item">🔗 回调 <b id="cloudCallback">—</b></span>
+        <span class="d-actions" style="margin-left:auto">
+          <button class="btn btn-plain" onclick="exportCloudCsv()">⬇ 导出全部 CSV</button>
+          <button class="btn btn-plain" onclick="loadCloudPoints()">↻ 刷新</button>
+        </span>
+      </div>
+      <div class="table-container" style="margin-bottom:0;box-shadow:none;">
+        <table>
+          <thead><tr><th>时间</th><th>来源</th><th>用户</th><th>数据点</th><th>云端标识符</th><th>变量地址</th><th>数值</th></tr></thead>
+          <tbody id="cloud-tbody"><tr><td colspan="7" class="empty">正在读取留存数据…</td></tr></tbody>
+        </table>
+      </div>
+      <div style="font-size:13px;color:var(--ink2);margin-top:10px;">
+        原始报文同时写入 <code>server/logs/cloud_raw.jsonl</code>；逐点记录存于
+        <code>community.db</code> 的 <code>cloud_points</code> 表，重启不丢。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 房间状态报表 ============ -->
+  <div class="sec-title">🏡 房间守护状态报表 <span class="sec-sub">点任意一行可跳转到该用户的设备详情</span></div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>房间号</th><th>四态状态</th><th>在线情况</th><th>人数</th>
+          <th>温度</th><th>烟雾</th><th>综合警报</th><th>设备 / 操作</th>
+        </tr>
+      </thead>
+      <tbody id="units-tbody"></tbody>
+    </table>
+  </div>
+</main>
+
+<!-- ===================== CAM 实时监控弹窗 ===================== -->
+<div class="cam-modal" id="camModal" onclick="if(event.target===this)closeCam()">
+  <div class="cam-box">
+    <div class="cam-head">
+      <span>📷 CAM 实时监控</span>
+      <span class="badge off" id="camBadge">等待画面</span>
+      <span class="sp"></span>
+      <button class="cam-x" onclick="closeCam()" title="关闭">✕</button>
+    </div>
+    <div class="cam-stage">
+      <img id="camImg" alt="CAM 实时画面" style="display:none">
+      <div class="cam-hint" id="camHint">正在连接 CAM 画面…</div>
+    </div>
+    <div class="cam-foot">
+      <span class="cam-live"><span class="dot"></span>实时推流</span>
+      <span id="camMeta">设备：—</span>
+    </div>
+  </div>
+</div>
+
+<section class="events">
+  <div class="sec-title" style="display:flex;justify-content:space-between;align-items:center;">
+    <span>📋 历史事件报表（分页 · 搜索 · 排序）</span>
+    <button class="btn btn-all" onclick="ackAll()">全部标记已处理</button>
+  </div>
+  <div class="report-toolbar">
+    <input type="search" id="evSearch" placeholder="🔍 搜索 房间号 / 详情 / 类型…" oninput="onEvSearch()">
+    <select id="evLevel" onchange="onEvLevel()">
+      <option value="all">全部等级</option>
+      <option value="critical">紧急</option>
+      <option value="warn">警告</option>
+      <option value="info">普通</option>
+    </select>
+    <span class="ev-summary" id="evSummary"></span>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th class="sortable" data-key="ts" onclick="onSort('ts')">时间 <span class="arrow"></span></th>
+          <th>房间号</th><th>事件详情</th>
+          <th class="sortable" data-key="level" onclick="onSort('level')">等级 <span class="arrow"></span></th>
+          <th class="sortable" data-key="status" onclick="onSort('status')">状态 <span class="arrow"></span></th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="events-tbody"></tbody>
+    </table>
+  </div>
+  <div class="pager" id="evPager"></div>
+</section>
+
+<footer><p>用科技守护每一位长者 · 颐养社区智慧养老平台</p></footer>
+
+<script>
+const KIND_TXT = {fall:"跌倒", smoke:"烟雾", temp:"温度", call:"呼叫",
+                  person:"人数", heartbeat:"心跳", sleep:"睡眠"};
+const KIND_ICON = {fall:"🚨", smoke:"💨", temp:"🌡️", call:"📞", sleep:"😴"};
+const ST_TXT = {normal:"守护中", warn:"注意", critical:"紧急"};
+const STATE_TXT = {0:"正常活动", 1:"卧床休息中", 2:"报警", 3:"房间无人"};
+const STATE_ICON = {0:"🚶", 1:"😴", 2:"🚨", 3:"🚪"};
+const SOURCE_TXT = {local:"本地直连", maixcam:"MaixCAM", dwin_cloud_mqtt:"迪文云下行",
+                    dwin_cloud:"迪文云回调", dwin_cloud_mqtt_pc:"电脑上行"};
+
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function fmtTime(ts){
+  if(!ts) return "--";
+  const d = new Date(ts*1000), p = n=>String(n).padStart(2,"0");
+  return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+function ago(ts){
+  if(!ts) return "从未上线";
+  const s = Math.max(0, (Date.now()/1000 - ts)|0);
+  if(s < 60) return s+" 秒前";
+  if(s < 3600) return (s/60|0)+" 分钟前";
+  return (s/3600|0)+" 小时前";
+}
+function fmtVal(v, def){
+  if(v===null || v===undefined || v==="") return null;
+  if(def && (def.kind==="bool" || def.kind==="enum")){
+    const t = def.labels && def.labels[String(v)];
+    return t || String(v);
+  }
+  if(def && def.kind==="text") return String(v);
+  const n = Number(v);
+  if(!isFinite(n)) return String(v);
+  return n.toFixed((def && def.decimals) || 0);
+}
+
+// ===================== 状态 / 房间报表 =====================
+async function refresh(){
+  try{
+    const r = await fetch("/api/state");
+    render(await r.json());
+  }catch(e){ /* 服务未启动时静默 */ }
+}
+
+function render(st){
+  document.getElementById("clock").textContent = new Date().toLocaleString("zh-CN",{hour12:false});
+
+  const aEl = document.getElementById("alerts");
+  if(st.alerts.length === 0){
+    aEl.innerHTML = "";
+  } else {
+    aEl.innerHTML = `<div class="alert-bar">` + st.alerts.map(e=>{
+      const icon = KIND_ICON[e.kind]||"🔔";
+      return `<div class="alert-item ${e.level==="warn"?"warn":""}">
+        <span class="tag">${e.level==="critical"?"紧急":"注意"}</span>
+        <span style="font-size:20px">${icon}</span>
+        <span class="msg"><b>${esc(e.unit)}</b> · ${esc(e.detail||KIND_TXT[e.kind]||e.kind)}</span>
+        <span class="t">${fmtTime(e.ts)}</span>
+        <button class="btn btn-ack" onclick="ack(${e.id})">已处理</button>
+      </div>`;
+    }).join("") + `</div>`;
+  }
+
+  const uEl = document.getElementById("units-tbody");
+  if(st.units.length === 0){
+    uEl.innerHTML = `<tr><td colspan="8" class="empty">暂无设备接入 · 请在设备端运行产生数据</td></tr>`;
+  }else{
+    uEl.innerHTML = st.units.map(u=>{
+      const temp = u.temp==null ? "—" : u.temp.toFixed(1)+"℃";
+      const smoke = u.smoke==null ? "—" : Math.round(u.smoke);
+      const th = st.thresholds;
+      const tColor = u.temp!=null && u.temp>=th.temp_warn ? "color:var(--bad); font-weight:bold;" : "";
+      const sColor = u.smoke!=null && u.smoke>=th.smoke_warn ? "color:var(--bad); font-weight:bold;" : "";
+      const stv = (u.state==null ? 0 : u.state);
+      const stateTxt = STATE_TXT[stv] || "正常活动";
+      const stateIcon = STATE_ICON[stv] || "🚶";
+      const sleepTxt = (stv===1 && u.sleep_hm && u.sleep_hm!=="00:00") ? `<br><span style="font-size:12px;color:var(--ink2)">已睡 ${esc(u.sleep_hm)}</span>` : "";
+      return `<tr class="clickable" data-unit="${esc(u.unit)}" onclick="selectUser(this.dataset.unit,true)">
+        <td><strong>🏠 ${esc(u.unit)}</strong></td>
+        <td class="state-${stv}"><span class="state-txt">${stateIcon} ${stateTxt}</span>${sleepTxt}</td>
+        <td><span class="dot ${u.online?"on":"off"}"></span>${u.online?"在线":"离线"}<br><span style="font-size:12px;color:var(--ink2)">${ago(u.last_seen)}</span></td>
+        <td>👤 ${u.persons}</td>
+        <td style="${tColor}">🌡️ ${temp}</td>
+        <td style="${sColor}">💨 ${smoke}</td>
+        <td><span class="pill ${u.status}">${ST_TXT[u.status]}</span></td>
+        <td>${(u.devices||[]).length} 台 · <span style="color:var(--teal-d);font-weight:bold">查看详情 →</span></td>
+      </tr>`;
+    }).join("");
+  }
+}
+
+async function ack(id){
+  await fetch("/api/ack",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({event_id:id})});
+  refresh(); loadEvents(); loadUsers(); loadUserDetail();
+}
+async function ackAll(){
+  if(!confirm("确定要将所有未处理的事件标记为已处理吗？")) return;
+  await fetch("/api/ack",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({event_id:"all"})});
+  refresh(); loadEvents(); loadUsers(); loadUserDetail();
+}
+
+// ===================== 用户列表 =====================
+let USERS = [], METRIC_DEFS = [], THRESH = {}, CLOUD = {};
+let selectedUser = "";
+
+async function loadUsers(){
+  try{
+    const r = await fetch("/api/users");
+    const d = await r.json();
+    USERS = d.users || [];
+    METRIC_DEFS = d.metrics || [];
+    THRESH = d.thresholds || {};
+    CLOUD = d.cloud || {};
+    // 首次进入自动选中第一个用户；选中的用户消失时自动回退
+    if(!selectedUser && USERS.length) selectedUser = USERS[0].user_id;
+    if(selectedUser && !USERS.some(u=>u.user_id===selectedUser))
+      selectedUser = USERS.length ? USERS[0].user_id : "";
+    renderUsers();
+  }catch(e){ /* 服务未启动时静默 */ }
+}
+
+function renderUsers(){
+  const q = (document.getElementById("userSearch").value||"").trim().toLowerCase();
+  const f = document.getElementById("userFilter").value;
+  let rows = USERS.slice();
+  if(q) rows = rows.filter(u=>{
+    const hay = [u.user_id,u.name,u.room,(u.devices||[]).map(d=>d.device_id).join(" ")].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+  if(f==="online") rows = rows.filter(u=>u.online);
+  else if(f==="critical"||f==="warn") rows = rows.filter(u=>u.status===f);
+
+  document.getElementById("userCount").textContent = `${rows.length}/${USERS.length} 位用户`;
+  const el = document.getElementById("userList");
+  if(!rows.length){ el.innerHTML = `<div class="empty">没有匹配的用户 🌿</div>`; return; }
+  el.innerHTML = rows.map(u=>{
+    const m = u.metrics||{};
+    const t = m.temp==null ? "—" : Number(m.temp).toFixed(1)+"℃";
+    const s = m.smoke==null ? "—" : Math.round(m.smoke);
+    return `<div class="user-card ${u.user_id===selectedUser?"sel":""}" onclick="selectUser(this.dataset.uid)" data-uid="${esc(u.user_id)}">
+      <div class="uc-top">
+        <div><span class="uc-name">${esc(u.name||u.user_id)}</span><span class="uc-room">${esc(u.room||"")}</span></div>
+        <span class="pill ${u.status}">${ST_TXT[u.status]||"守护中"}</span>
+      </div>
+      <div class="uc-meta">
+        <span><span class="dot ${u.online?"on":"off"}"></span>${u.online?"在线":"离线"}</span>
+        <span>📟 ${u.device_count||0} 台设备</span>
+        <span>${ago(u.last_seen)}</span>
+      </div>
+      <div class="uc-vals"><span>🌡️ <b>${t}</b></span><span>💨 <b>${s}</b></span>
+        <span>💧 <b>${m.humidity==null?"—":Math.round(m.humidity)+"%RH"}</b></span></div>
+    </div>`;
+  }).join("");
+}
+
+function selectUser(uid, scroll){
+  selectedUser = uid;
+  renderUsers();
+  loadUserDetail();
+  if(scroll) window.scrollTo({top: document.querySelector(".monitor-grid").offsetTop - 20, behavior:"smooth"});
+}
+
+// ===================== 用户详情：各设备各项数值 =====================
+function metricDef(key){ return METRIC_DEFS.find(d=>d.key===key) || {key,label:key,unit:"",kind:"number",decimals:0}; }
+
+function sparkline(samples, key, color){
+  const pts = (samples||[]).map(s=>s[key]).filter(v=>typeof v==="number" && isFinite(v));
+  if(pts.length<2) return `<div class="mt-foot">趋势：数据采集中…</div>`;
+  const w=200,h=36,pad=3, min=Math.min(...pts), max=Math.max(...pts), rng=(max-min)||1;
+  const xy = pts.map((v,i)=>[pad+i*(w-2*pad)/(pts.length-1), h-pad-(v-min)/rng*(h-2*pad)]);
+  const line = xy.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+  const last = xy[xy.length-1];
+  const area = line + ` L ${last[0].toFixed(1)} ${h} L ${xy[0][0].toFixed(1)} ${h} Z`;
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="${esc(key)}趋势">
+    <path d="${area}" fill="${color}" opacity="0.12"/>
+    <path d="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.6" fill="${color}"/>
+  </svg><div class="mt-foot">近 ${pts.length} 次采样 · ${min}~${max}</div>`;
+}
+
+const SPARK_KEYS = [
+  {key:"temp", color:"#D98324"}, {key:"smoke", color:"#D64545"},
+  {key:"humidity", color:"#3E8E7E"}, {key:"illuminance", color:"#C99A2E"},
+];
+
+function renderDetail(d){
+  const u = d.user, dev = d.devices||[], samples = d.samples||[];
+  const camDev = dev.find(x=>x.kind==="cam") || null;   // 该用户的摄像头设备(实时监控入口)
+  const defs = d.metrics || METRIC_DEFS;
+  const th = d.thresholds || THRESH;
+  const cl = d.cloud || CLOUD;
+  document.getElementById("detailTime").textContent = "更新于 " + fmtTime(d.now);
+
+  const down = cl.downlink||{}, up = cl.uplink||{}, storage = cl.storage||{};
+  const downOk = down.connected && down.subscribed;
+  const upOk = !!up.connected;
+  const cloudStrip = `<div class="cloud-strip">
+    <span class="cloud-item">☁️ 云下行 <span class="badge ${downOk?"ok":"off"}">${downOk?"已连接":"未连接"}</span>
+      <b>${down.msgs||0}</b> 条 · 云端设备 ${(down.devices||[]).length} 台</span>
+    <span class="cloud-item">📤 云上行 <span class="badge ${upOk?"ok":"off"}">${upOk?"运行中":"未启动"}</span>
+      <b>${up.published||0}</b> 条</span>
+    <span class="cloud-item">💾 已留存 <b>${storage.saved_points||0}</b> 个数据点</span>
+    <span class="cloud-item">🔗 ${esc(cl.broker||"—")}</span>
+  </div>`;
+
+  // 数值卡片：所有指标 + 4 条迷你趋势
+  const tiles = defs.map(m=>{
+    const v = (u.metrics||{})[m.key];
+    const txt = fmtVal(v, m);
+    let cls = "", vcls = "";
+    if(typeof v === "number" && m.alarm!=null && v >= m.alarm){ cls="alarm"; vcls="alarm"; }
+    else if(typeof v === "number" && m.warn!=null && v >= m.warn){ cls="warning"; vcls="warning"; }
+    const unit = m.unit && txt!==null ? `<span class="mt-unit">${esc(m.unit)}</span>` : "";
+    const foot = (m.warn!=null || m.alarm!=null)
+      ? `预警 ${m.warn!=null?m.warn:"—"} / 报警 ${m.alarm!=null?m.alarm:"—"}`
+      : (m.cloud ? `云端数据点 · ${esc(m.cloud)}` : `屏变量 ${esc(m.addr||"-")}`);
+    const sp = SPARK_KEYS.find(s=>s.key===m.key);
+    return `<div class="metric-tile ${cls}">
+      <div class="mt-label"><span>${m.icon||""} ${esc(m.label)}</span><span class="addr">${esc(m.addr||"")}</span></div>
+      <div class="mt-value ${txt===null?"null":""} ${vcls}">${txt===null?"—":esc(txt)}${unit}</div>
+      <div class="mt-foot">${esc(foot)}</div>
+      ${sp ? sparkline(samples, sp.key, sp.color) : ""}
+    </div>`;
+  }).join("");
+
+  // 每台设备各自数值
+  const devCards = dev.length ? dev.map(x=>{
+    const items = defs.filter(m=>{
+      const v = (x.metrics||{})[m.key];
+      return v!==null && v!==undefined && v!=="";
+    }).map(m=>`<span>${m.icon||""} ${esc(m.label)}</span><b>${esc(fmtVal((x.metrics||{})[m.key],m))} ${esc(m.unit||"")}</b>`).join("");
+    return `<div class="device-card">
+      <div class="dc-head"><span class="dc-id">📟 ${esc(x.device_id)}</span>
+        <span class="badge ${x.online?"ok":"off"}">${x.online?"在线":"离线"}</span></div>
+      <div class="dc-tags"><span>${x.kind==="cam"?"摄像头网关":"传感器设备"}</span>
+        <span>来源：${esc(SOURCE_TXT[x.source]||x.source||"未知")}</span>
+        <span>${ago(x.last_seen)}</span></div>
+      <div class="dc-grid">${items || `<span style="grid-column:1/-1">该设备暂无数值</span>`}</div>
+      ${x.kind==="cam" ? `<div class="dc-cam-btn"><button class="btn btn-cam" data-dev="${esc(x.device_id)}" onclick="openCam(this.dataset.dev, this.dataset.dev)">📷 实时监控</button></div>` : ""}
+    </div>`;
+  }).join("") : `<div class="empty">该用户暂无设备接入</div>`;
+
+  // 该用户最近事件
+  const evs = d.events||[];
+  const evHtml = evs.length ? evs.slice(0,8).map(e=>{
+    const lv = e.level==="critical"?"紧急":e.level==="warn"?"警告":"普通";
+    return `<div class="mini-ev ${e.acked?"acked":""}">
+      <span class="t">${fmtTime(e.ts)}</span>
+      <span class="ev-chip chip-${e.level}">${lv}</span>
+      <span class="msg">${esc(e.detail||KIND_TXT[e.kind]||e.kind)}</span>
+      ${e.acked?"":`<button class="btn btn-plain" onclick="ack(${e.id})">处理</button>`}
+    </div>`;
+  }).join("") : `<div class="empty">该用户暂无事件记录 🌿</div>`;
+
+  document.getElementById("userDetail").innerHTML = `
+    <div class="d-head">
+      <div>
+        <div class="d-name">👤 ${esc(u.name||u.user_id)} <span class="pill ${u.status}" style="vertical-align:middle">${ST_TXT[u.status]||"守护中"}</span></div>
+        <div class="d-sub">房间：${esc(u.room||u.user_id)} · 用户ID：${esc(u.user_id)}<br>
+          <span class="dot ${u.online?"on":"off"}"></span>${u.online?"在线":"离线"} · 最近上报 ${ago(u.last_seen)} · 共 ${u.device_count} 台设备
+          ${u.note?"<br>备注："+esc(u.note):""}</div>
+      </div>
+      <div class="d-actions">
+        ${camDev ? `<button class="btn btn-cam" data-dev="${esc(camDev.device_id)}" onclick="openCam(this.dataset.dev, this.dataset.dev)">📷 实时监控</button>` : ""}
+        <button class="btn btn-plain" onclick="editUser()">✎ 编辑资料</button>
+        <button class="btn btn-plain" onclick="loadUserDetail();loadUsers()">↻ 刷新</button>
+      </div>
+    </div>
+    ${cloudStrip}
+    <div class="block-title">实时数值（${defs.length} 项）</div>
+    <div class="metric-grid">${tiles}</div>
+    <div class="block-title">设备明细（${dev.length} 台）</div>
+    <div class="device-list">${devCards}</div>
+    <div class="block-title">该用户最近事件</div>
+    <div class="mini-events">${evHtml}</div>`;
+}
+
+async function loadUserDetail(){
+  if(!selectedUser) return;
+  try{
+    const r = await fetch("/api/user?unit=" + encodeURIComponent(selectedUser));
+    const d = await r.json();
+    if(d.error) return;
+    renderDetail(d);
+  }catch(e){ /* 服务未启动时静默 */ }
+}
+
+async function editUser(){
+  if(!selectedUser) return;
+  const name = prompt("用户显示名：", (USERS.find(u=>u.user_id===selectedUser)||{}).name || "");
+  if(name===null) return;
+  const note = prompt("备注（可留空）：", (USERS.find(u=>u.user_id===selectedUser)||{}).note || "");
+  await fetch("/api/user/meta",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({unit:selectedUser,name:name,note:note})});
+  loadUsers(); loadUserDetail();
+}
+
+// ===================== 事件报表：分页 / 搜索 / 排序 =====================
+let EV = [];
+const EV_PAGE_SIZE = 20;
+let evPage = 1, evQuery = "", evLevel = "all", evSortKey = "ts", evSortDir = "desc";
+function levelRank(l){ return l==="critical"?3 : l==="warn"?2 : 1; }
+
+function renderEvents(){
+  let rows = EV.slice();
+  const q = evQuery.trim().toLowerCase();
+  if(q) rows = rows.filter(e=>{
+    const hay = (e.unit + " " + (e.detail||"") + " " + (KIND_TXT[e.kind]||e.kind) + " " + e.kind).toLowerCase();
+    return hay.includes(q);
+  });
+  if(evLevel !== "all") rows = rows.filter(e=> e.level === evLevel);
+  rows.sort((a,b)=>{
+    let va, vb;
+    if(evSortKey === "ts"){ va = a.ts; vb = b.ts; }
+    else if(evSortKey === "level"){ va = levelRank(a.level); vb = levelRank(b.level); }
+    else { va = a.acked?1:0; vb = b.acked?1:0; }
+    if(va < vb) return evSortDir === "asc" ? -1 : 1;
+    if(va > vb) return evSortDir === "asc" ? 1 : -1;
+    return b.id - a.id;
+  });
+
+  const total = rows.length, pages = Math.max(1, Math.ceil(total / EV_PAGE_SIZE));
+  if(evPage > pages) evPage = pages;
+  if(evPage < 1) evPage = 1;
+  const start = (evPage - 1) * EV_PAGE_SIZE;
+  const pageRows = rows.slice(start, start + EV_PAGE_SIZE);
+  document.getElementById("evSummary").textContent = `共 ${total} 条 · 第 ${evPage}/${pages} 页`;
+
+  const eEl = document.getElementById("events-tbody");
+  if(pageRows.length === 0){
+    eEl.innerHTML = `<tr><td colspan="6" class="empty">没有匹配的事件记录 🌿</td></tr>`;
+  }else{
+    eEl.innerHTML = pageRows.map(e=>{
+      const lvTxt = e.level==="critical"?"紧急":e.level==="warn"?"警告":"普通";
+      return `<tr class="${e.acked?"acked":""}">
+        <td>${fmtTime(e.ts)}</td>
+        <td><strong>${esc(e.unit)}</strong></td>
+        <td>${esc(e.detail||KIND_TXT[e.kind]||e.kind)}</td>
+        <td><span class="ev-chip chip-${e.level}">${lvTxt}</span></td>
+        <td>${e.acked ? "✅ 已处理" : "⏳ 待处理"}</td>
+        <td>${e.acked ? "" : `<button class="btn btn-ack" onclick="ack(${e.id})">处理</button>`}</td>
+      </tr>`;
+    }).join("");
+  }
+  updateSortArrows();
+  renderPager(pages);
+}
+
+function updateSortArrows(){
+  document.querySelectorAll("th.sortable").forEach(th=>{
+    const key = th.getAttribute("data-key"), arrow = th.querySelector(".arrow");
+    if(key === evSortKey){ th.classList.add("sorted"); arrow.textContent = evSortDir === "asc" ? "▲" : "▼"; }
+    else { th.classList.remove("sorted"); arrow.textContent = "↕"; }
+  });
+}
+function renderPager(pages){
+  let html = "";
+  html += `<button class="pg" ${evPage===1?"disabled":""} onclick="goPage(1)">«</button>`;
+  html += `<button class="pg" ${evPage===1?"disabled":""} onclick="goPage(${evPage-1})">‹</button>`;
+  const win = 2; let prev = null;
+  for(let i=1;i<=pages;i++){
+    if(i===1 || i===pages || Math.abs(i-evPage)<=win){
+      if(prev!==null && i-prev>1) html += `<span class="pg-ellipsis">…</span>`;
+      html += `<button class="pg ${i===evPage?"cur":""}" onclick="goPage(${i})">${i}</button>`;
+      prev = i;
+    }
+  }
+  html += `<button class="pg" ${evPage===pages?"disabled":""} onclick="goPage(${evPage+1})">›</button>`;
+  html += `<button class="pg" ${evPage===pages?"disabled":""} onclick="goPage(${pages})">»</button>`;
+  document.getElementById("evPager").innerHTML = html;
+}
+function goPage(p){ evPage = p; renderEvents(); }
+function onEvSearch(){ evQuery = document.getElementById("evSearch").value; evPage = 1; renderEvents(); }
+function onEvLevel(){ evLevel = document.getElementById("evLevel").value; evPage = 1; renderEvents(); }
+function onSort(key){
+  if(evSortKey === key){ evSortDir = evSortDir==="asc" ? "desc" : "asc"; }
+  else { evSortKey = key; evSortDir = "desc"; }
+  renderEvents();
+}
+async function loadEvents(){
+  try{
+    const r = await fetch("/api/events?limit=5000");
+    EV = (await r.json()).events || [];
+    renderEvents();
+  }catch(e){ /* 服务未启动时静默 */ }
+}
+
+// ===================== 云端数据留存 =====================
+const POINT_LABEL = {};
+async function loadCloudPoints(){
+  try{
+    const d = await (await fetch("/api/cloud/points?limit=12")).json();
+    for(const p of (d.defs||[])) POINT_LABEL[p.key] = p.name || p.key;
+    document.getElementById("cloudSaved").textContent = d.total||0;
+    document.getElementById("cloudLast").textContent = d.last_ts ? fmtTime(d.last_ts) : "—";
+    document.getElementById("cloudSaveSummary").textContent =
+      `共 ${d.total||0} 条 · 显示最近 12 条`;
+    const cb = (CLOUD.storage||{}).callback;
+    document.getElementById("cloudCallback").textContent =
+      cb ? String(cb).replace(/^https?:\/\//,"") : "未配置";
+    const rows = d.rows||[];
+    document.getElementById("cloud-tbody").innerHTML = rows.length
+      ? rows.map(r=>`<tr>
+          <td>${fmtTime(r.ts)}</td>
+          <td>${esc(r.source||"—")}</td>
+          <td>${esc(r.user_id||"—")}</td>
+          <td>${esc(POINT_LABEL[r.key]||r.name||r.key)}</td>
+          <td><code>${esc(r.ident||"—")}</code></td>
+          <td><code>${esc(r.addr||"—")}</code></td>
+          <td><b>${esc(r.value)}</b></td>
+        </tr>`).join("")
+      : `<tr><td colspan="7" class="empty">暂无云端数据。屏上线后，回调或 MQTT 一到数据就会自动留存 🌿</td></tr>`;
+  }catch(e){ /* 服务未启动时静默 */ }
+}
+function exportCloudCsv(){ window.location.href = "/api/cloud/export.csv"; }
+
+// ===================== 迪文屏联动（8802） =====================
+const LINK_BASE = 'http://' + (location.hostname || '127.0.0.1') + ':8802';
+const isoTime = t => {
+  if (!t) return '—';
+  const d = new Date(t);
+  return isNaN(d.getTime()) ? String(t) : d.toLocaleTimeString('zh-CN', {hour12:false});
+};
+async function linkAct(path, body){
+  try{
+    await fetch(LINK_BASE + path, {method:'POST', headers:{'Content-Type':'application/json'},
+                                   body:JSON.stringify(body||{})});
+    await refreshLink();
+    refresh();
+    loadEvents();
+  }catch(e){ alert('联动服务请求失败：' + e.message + '\n请确认 8802 已启动（start_monitor.bat）'); }
+}
+// 烟雾/温度调试按钮：一步触发「真告警事件+CAM语音」+「迪文屏 type 写屏」
+//   ① 8800 /api/demo/alert → 事件落库 → 大屏告警 → 语音桥 8803 → CAM 播报
+//   ② 8802 /api/link/type  → 迪文屏写 type=2/3（报警页）
+async function demoAlert(kind){
+  const isSmoke = (kind === 'smoke');
+  const typeVal = isSmoke ? 2 : 3;
+  const value = isSmoke ? 520 : 27.5;
+  const label = isSmoke ? '烟雾' : '温度';
+  let msg = '';
+  // ① 真告警事件（同源 8800，相对路径）
+  try{
+    // 唯一 device_id：绕过 8800 的 30 秒同类去重，演示时连点也能新增告警事件
+    const demoDev = 'demo-' + kind + '-' + Date.now();
+    const r = await fetch('/api/demo/alert', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({kind:kind, value:value, unit:'322室 zql', device_id:demoDev})});
+    const d = await r.json();
+    msg = label + '告警已注入：' + (d.ok ? '已落库并下发 CAM 语音（事件 #' +
+      ((d.alarms&&d.alarms[0]&&d.alarms[0].event_id)||'?') + '）' : (d.error||'未知结果'));
+    console.log('[demoAlert] 8800 /api/demo/alert ->', d);
+  }catch(e){ msg = label + '告警接口(8800)请求失败：' + e.message; }
+  // ② 迪文屏写 type（不改变告警语义，仅让屏幕切到对应报警页）
+  try{
+    const r2 = await fetch(LINK_BASE + '/api/link/type', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type:typeVal, detail:'调试：' + label + '警报 type=' + typeVal})});
+    const d2 = await r2.json();
+    if(d2 && d2.ok === false) msg += '；迪文屏写屏失败：' + (d2.info||'');
+  }catch(e){ msg += '；联动服务(8802)写屏失败：' + e.message; }
+  // 刷新事件/大屏/联动状态
+  try{ await refreshLink(); }catch(e){}
+  try{ refresh(); }catch(e){}
+  try{ loadEvents(); }catch(e){}
+  if(msg) console.log('[demoAlert]', msg);
+}
+function renderLink(s){
+  const cfg = s.config || {}, rd = s.read || {}, f = s.fall || {}, r = s.rtc || {};
+  const pts = cfg.read_points || [], rv = rd.values || {}, http = rd.http || {};
+  const rr = f.last_rearm_result || {};
+  const ar = s.auto_rearm || {}, arSec = ar.sec || 0, arLeft = ar.remaining || 0;
+  const autoTip = ar.enabled
+    ? (arLeft > 0 ? `约 ${arLeft} 秒后自动复位` : '即将自动复位')
+    : '自动复位未启用';
+  const rearmNote = rr.written
+    ? `最近 ${isoTime((f.last_rearm_ts||0)*1000)} 已把屏 type 写回 ${rr.value}（共 ${rr.points||0} 点，${rr.ok?'下发成功':'下发失败'}）· ${esc(f.last_rearm_detail||'')}`
+    : `尚未复位；击发满 ${arSec||30} 秒会自动复位，也可点「复位联动」立即把屏 type 写回 0，并把报警类型/状态/页面一并归零。`;
+  document.getElementById('linkTime').textContent = '联动服务 ' + (s.service||{}).port + ' · ' + (s.time||'—');
+
+  // ---- 跌倒告警横幅：只要联动处于「已击发」，大屏就一定看得见 ----
+  const aEl = document.getElementById('linkAlert');
+  if (f.armed === false) {
+    aEl.innerHTML = `<div style="margin-top:12px;border-radius:16px;padding:14px 22px;background:var(--bad-bg);border:1px solid #F2C6C6;box-shadow:0 4px 12px rgba(214,69,69,.1);display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <span style="background:var(--bad);color:#fff;border-radius:999px;padding:4px 16px;font-size:16px;font-weight:bold;white-space:nowrap;">紧急</span>
+      <span style="font-size:22px">🚨</span>
+      <span style="font-size:18px;"><b>跌倒警报已触发</b> · 迪文屏 type=1 已写入（一次事件仅写一次）· ${esc(f.last_detail||'')} · ${isoTime((f.last_fire_ts||0)*1000)}</span>
+      <span style="color:var(--ink2);font-size:14px;">屏报警页已切换 / 管理大屏事件已同步 · ${autoTip}（击发满 ${arSec} 秒自动把 type 写回 0），也可立即手动复位</span>
+      <button class="btn btn-ack" onclick="linkAct('/api/link/rearm',{reason:'管理大屏复位'})">↺ 复位联动 · type=0</button>
+    </div>`;
+  } else {
+    aEl.innerHTML = '';
+  }
+
+  document.getElementById('linkReadCycle').textContent = (cfg.read_interval_sec||5) + 's / ' + (rd.count||0) + ' 轮';
+  document.getElementById('linkReadHit').textContent = (rd.replies||0) + '/' + pts.length + ' 点';
+  document.getElementById('linkRtc').textContent = '每 ' + (cfg.rtc_interval_sec||5) + 's · ' + (r.count||0) + ' 次';
+  const fallEl = document.getElementById('linkFall');
+  fallEl.textContent = f.armed === false ? '已击发 type=1' : '待命 · 未触发';
+  fallEl.style.color = f.armed === false ? 'var(--bad)' : 'var(--ok)';
+  const cam = s.cam || {};
+  const dg = camDiag || {}, net = dg.network || {};
+  const camEl = document.getElementById('linkCam');
+  camEl.textContent = cam.online ? '已连接'
+    : (net.external_total ? '曾接入 · 已断开' : '离线（未接入）');
+  camEl.style.color = cam.online ? 'var(--ok)' : 'var(--bad)';
+  camEl.title = dg.verdict || '';
+
+  document.getElementById('linkValues').innerHTML = pts.map(p => {
+    const v = rv[p.identifier];
+    return `<div style="background:#FFF3E6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;">
+      <div style="font-size:13px;color:var(--ink2);">${esc(p.label||p.identifier)}</div>
+      <div style="font:700 24px/1.4 Consolas,monospace;color:${v?'var(--teal-d)':'var(--ink2)'};">${v?esc(v.value):'—'}${v?esc(p.unit||''):''}</div>
+      <div style="font-size:12px;color:var(--ink2);">${esc(p.addr||'')} · ${v?isoTime(v.at):'无应答'} · ${v?esc(v.source||''):''}</div>
+    </div>`;
+  }).join('') || '<div class="empty" style="grid-column:1/-1">联动服务未返回读取点</div>';
+
+  const diagLine = dg.verdict
+    ? '（诊断：' + esc(dg.verdict) + '；服务端 ' + esc(dg.lan_ip || '—') + ':' + esc(dg.port || '')
+      + '；局域网心跳 ' + esc(net.external_total || 0) + ' 次'
+      + (net.last_ip ? '，最近来自 ' + esc(net.last_ip) : '') + '）'
+    : '';
+  const diagHints = (!cam.online && dg.hints && dg.hints.length)
+    ? '<br><span style="font-size:12px;color:var(--ink2);">排查：' + dg.hints.map(h => esc(h)).join('；') + '</span>'
+    : '';
+  const camNote = cam.online
+    ? 'CAM 已接入服务端' + diagLine
+    : '⚠️ CAM 当前离线：大屏上的跌倒事件是模拟/历史数据，不是 CAM 真实上报；接上 MaixCAM 并运行设备端程序后才会变成真实告警。'
+      + diagLine + diagHints;
+  const cloudNote = '⚠️ 迪文云产品 7078 目前只登记了 5 个数据点（温/湿/人体/烟雾/光照），'
+    + 'type 0x2800 / alert_type 0x1001 是屏本地显示变量，云端没有对应数据点，'
+    + '因此写屏告警不会出现在云端数据列表；如需云端显示，请在迪文云控制台「产品管理 → 自定义参数」新增该数据点。';
+  document.getElementById('linkNote').innerHTML =
+    `🔄 <b>自动读取</b>：每 ${cfg.read_interval_sec||5} 秒主动 READ 一次，累计 ${rd.count||0} 轮（成功 ${rd.ok_count||0} / 失败 ${rd.fail_count||0}），最近 ${isoTime((rd.last_ts||0)*1000)}，${esc(rd.verdict||'—')}。`
+    + `<br>📡 <b>官方 jsonCommand 补发</b>：每 ${cfg.read_http_interval_sec||130} 秒一次（云端硬限频 120s/台），累计 ${http.count||0} 次，最近 code=${esc(http.last_code==null?'—':http.last_code)}。`
+    + `<br>🕒 <b>时间下发</b>：每 ${cfg.rtc_interval_sec||5} 秒一次，累计 ${r.count||0} 次（成功 ${r.ok_count||0} / 失败 ${r.fail_count||0}）。`
+    + `<br>📷 <b>CAM</b>：${camNote}`
+    + `<br>↺ <b>复位写屏</b>：${rearmNote}`
+    + `<br>☁️ <b>云端告警</b>：${cloudNote}`;
+
+  const reqs = (rd.last_requests||[]).map(m => m.payload).slice(0,6).join('  |  ');
+  const frames = (f.last_frames||[]).slice(0,4).join(' ');
+  document.getElementById('linkFrames').textContent =
+    '本轮 READ 报文：' + (reqs||'—') + '\n跌倒写屏帧：' + (frames||'—');
+}
+let camDiag = null;
+async function refreshLink(){
+  try{
+    const s = await (await fetch(LINK_BASE + '/api/monitor/snapshot', {cache:'no-store'})).json();
+    // 同源诊断接口：把「CAM 有没有真的连过来」显示在大屏上
+    try{
+      camDiag = await (await fetch('/api/cam/diag', {cache:'no-store'})).json();
+    }catch(e){}
+    renderLink(s);
+  }catch(e){
+    document.getElementById('linkAlert').innerHTML = '';
+    document.getElementById('linkNote').innerHTML =
+      '<span style="color:var(--bad);">⚠️ 联动服务 8802 不可用：' + esc(e.message)
+      + '。请双击 server/start_monitor.bat 启动。</span>';
+    ['linkReadCycle','linkReadHit','linkRtc','linkFall','linkCam'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.textContent = '—';
+    });
+    document.getElementById('linkValues').innerHTML =
+      '<div class="empty" style="grid-column:1/-1">8802 未启动，暂无自动读取数据</div>';
+  }
+}
+
+// 初始化并定时轮询
+function tick(){ refresh(); loadUsers(); loadEvents(); loadUserDetail(); loadCloudPoints(); }
+tick();
+refreshLink();
+setInterval(tick, 3000);
+setInterval(refreshLink, 2000);
+// ===================== 语音对话记录 =====================
+let lastDlgKey = '';
+async function refreshDialogs(){
+  const box = document.getElementById('dialogList');
+  if(!box) return;
+  try{
+    const d = await (await fetch('/api/voice/dialogs?limit=50',{cache:'no-store'})).json();
+    const list = d.dialogs || [];
+    const cnt = document.getElementById('dlgCount');
+    if(cnt) cnt.textContent = (d.ok ? ('共 ' + d.count + ' 条') : '8803 离线');
+    const key = JSON.stringify(list.map(x=>[x.ts,x.question,x.answer]));
+    if(key === lastDlgKey) return;          // 无变化不重绘
+    lastDlgKey = key;
+    if(!list.length){ box.innerHTML = '<div class="empty">暂无语音对话记录 🌿</div>'; return; }
+    box.innerHTML = list.map(function(r){
+      const emo = r.intent === 'emergency' ? '🚨' : (r.intent === 'call' ? '📞' : '💬');
+      const q = r.question || '（未听清）';
+      const a = r.answer || '';
+      const tagColor = r.intent === 'emergency' ? 'var(--bad)' : 'var(--teal-d)';
+      return '<div style="border-bottom:1px solid var(--line);padding:7px 2px;">'
+        + '<div style="font-size:12px;color:var(--ink2);">'
+        + '<span style="color:'+tagColor+';font-weight:bold;">'+emo+' '+esc(r.time||'')+'</span>'
+        + ' <span style="opacity:.7;">· '+esc(r.device_id||'')+' · '+esc(r.source||'')+'</span></div>'
+        + '<div style="color:var(--ink);">👴 '+esc(q)+'</div>'
+        + '<div style="color:var(--teal-d);">🤖 '+esc(a)+'</div>'
+        + '</div>';
+    }).join('');
+  }catch(e){ /* 静默：8800 代理会返回 ok:false */ }
+}
+refreshDialogs();
+setInterval(refreshDialogs, 3000);
+// ===================== CAM 实时监控（点击用户卡片 -> 弹窗放大） =====================
+let camPoller = null;
+function openCam(deviceId, name){
+  const modal = document.getElementById('camModal');
+  const img   = document.getElementById('camImg');
+  const hint  = document.getElementById('camHint');
+  const badge = document.getElementById('camBadge');
+  document.getElementById('camMeta').textContent = '设备：' + (name || deviceId);
+  badge.textContent = '连接中…';
+  badge.className = 'badge off';
+  modal.classList.add('on');
+  hint.style.display = '';
+  img.style.display = 'none';
+  // MJPEG 长连接：浏览器持续拉 multipart/x-mixed-replace，服务端按帧推送
+  img.src = '/api/video_feed?device=' + encodeURIComponent(deviceId) + '&t=' + Date.now();
+  clearInterval(camPoller);
+  camPoller = setInterval(function(){ pollCamStatus(deviceId); }, 1000);
+}
+function closeCam(){
+  document.getElementById('camModal').classList.remove('on');
+  const img = document.getElementById('camImg');
+  img.onload = null;
+  img.src = '';                       // 中断 MJPEG 长连接，释放服务端线程
+  clearInterval(camPoller);
+  camPoller = null;
+}
+async function pollCamStatus(deviceId){
+  try{
+    const d = await (await fetch('/api/frame/status?device=' + encodeURIComponent(deviceId), {cache:'no-store'})).json();
+    const f = (d.frames || {})[deviceId];
+    const badge = document.getElementById('camBadge');
+    const img = document.getElementById('camImg');
+    const hint = document.getElementById('camHint');
+    const meta = document.getElementById('camMeta');
+    if(f && f.age < 5){
+      badge.textContent = '直播中' + (f.fps ? ' ' + f.fps + ' fps' : '');
+      badge.className = 'badge ok';
+      if(img.style.display === 'none'){ img.style.display = ''; hint.style.display = 'none'; }
+      meta.textContent = '设备：' + deviceId + ' · 帧率 ' + (f.fps||0) + ' fps · 帧大小 ' + Math.round((f.bytes||0)/1024) + ' KB · 累计 ' + (f.count||0) + ' 帧';
+    }else if(f){
+      // 服务端收到过帧但已经停更
+      badge.textContent = '画面已停 ' + Math.round(f.age) + ' 秒';
+      badge.className = 'badge off';
+      if(img.style.display !== 'none'){ img.style.display = 'none'; }
+      hint.style.display = '';
+      hint.innerHTML = '板端已停止推送画面（最后更新于 ' + Math.round(f.age) + ' 秒前）<br>'
+                     + '<small>请检查板端程序是否仍在运行、串口是否打印「📷 推流:」</small>';
+      meta.textContent = '设备：' + deviceId + ' · 累计收到 ' + (f.count||0) + ' 帧';
+    }else{
+      // 服务端从未收到过该设备的帧 —— 板端根本没在推流
+      badge.textContent = '板端未推流';
+      badge.className = 'badge off';
+      if(img.style.display !== 'none'){ img.style.display = 'none'; }
+      hint.style.display = '';
+      hint.innerHTML = '板端尚未推送画面（服务端未收到任何帧）<br>'
+                     + '<small>① 板端程序需为 v1.1.5+ 安装包并已重启<br>'
+                     + '② 板端串口应每秒打印「📷 推流: 入队=… 发送成功=…」<br>'
+                     + '③ 板端与电脑同网段时走局域网直连更快（查 /api/server/info）</small>';
+      meta.textContent = '设备：' + deviceId + ' · 等待首帧…';
+    }
+  }catch(e){ /* 服务异常时静默 */ }
+}
+</script>
+</body>
+</html>

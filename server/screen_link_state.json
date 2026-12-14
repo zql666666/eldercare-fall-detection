@@ -1,0 +1,657 @@
+{
+  "now": 1795138187.191904,
+  "time": "09:29:47",
+  "service": {
+    "name": "screen_link",
+    "port": 8802,
+    "uptime_sec": 2922,
+    "main_server": "http://127.0.0.1:8800",
+    "main_ok": true,
+    "main_error": "",
+    "main_last_poll": 1795138186.2890098,
+    "mode": "mqtt_rx"
+  },
+  "cloud": {
+    "broker": "ws://47.99.38.207:31884/mqtt",
+    "connected": true,
+    "subscribed": true,
+    "topic": "/dw/1/tx/3884/28/7078/#",
+    "msgs": 19303,
+    "devices": [
+      "1_161910_BtIqBniH"
+    ],
+    "device_count": 1,
+    "uplink_connected": true,
+    "uplink_published": 378,
+    "saved_points": 6851,
+    "saved_last_ts": 1795137996.6282752,
+    "age_sec": 190,
+    "local_online": 0,
+    "broker_reachable_now": true,
+    "real_data": false,
+    "verdict": "Broker 可达、桥接已订阅；但 tx 报文包含本模块下行写操作的云端回显，msgs/devices 不能作为屏在线证据。点『链路自检』停发 10 秒可给出确定结论。"
+  },
+  "probe": {
+    "running": false,
+    "result": null,
+    "fresh": false,
+    "done_ts": 0
+  },
+  "cam": {
+    "online": false,
+    "devices": [
+      {
+        "device_id": "cam-zql",
+        "kind": "cam",
+        "online": false
+      },
+      {
+        "device_id": "screen-link-sim",
+        "kind": "cam",
+        "online": false
+      }
+    ]
+  },
+  "units": [
+    {
+      "unit": "322室 zql",
+      "online": false,
+      "last_seen": 1795137996.641465,
+      "temp": 18.0,
+      "humidity": 41.0,
+      "smoke": 520,
+      "illuminance": 87.0,
+      "human_detect": 1.0,
+      "persons": 0,
+      "state": 2,
+      "alert_type": 1,
+      "fall_flag": 1
+    },
+    {
+      "unit": "未分配",
+      "online": false,
+      "last_seen": 1794387912.0088096,
+      "temp": null,
+      "humidity": null,
+      "smoke": null,
+      "illuminance": null,
+      "human_detect": null,
+      "persons": 0,
+      "state": 0,
+      "alert_type": 0,
+      "fall_flag": 0
+    }
+  ],
+  "metrics_def": [
+    {
+      "key": "temp",
+      "label": "环境温度",
+      "unit": "℃",
+      "icon": "🌡️",
+      "cloud": "temperature",
+      "addr": "0x2000",
+      "kind": "number",
+      "decimals": 1,
+      "warn": 20.0,
+      "alarm": 20.0
+    },
+    {
+      "key": "smoke",
+      "label": "烟雾数值",
+      "unit": "",
+      "icon": "💨",
+      "cloud": "smoke_num",
+      "addr": "0x2450",
+      "kind": "number",
+      "decimals": 0,
+      "warn": 260.0,
+      "alarm": 260.0
+    },
+    {
+      "key": "humidity",
+      "label": "环境湿度",
+      "unit": "%RH",
+      "icon": "💧",
+      "cloud": "humidity",
+      "addr": "0x2100",
+      "kind": "number",
+      "decimals": 0
+    },
+    {
+      "key": "illuminance",
+      "label": "光照强度",
+      "unit": "lux",
+      "icon": "☀️",
+      "cloud": "illuminance",
+      "addr": "0x2700",
+      "kind": "number",
+      "decimals": 0
+    },
+    {
+      "key": "human_detect",
+      "label": "人体识别",
+      "unit": "",
+      "icon": "🧍",
+      "cloud": "human_detect",
+      "addr": "0x2300",
+      "kind": "bool",
+      "decimals": 0,
+      "labels": {
+        "0": "无人",
+        "1": "有人"
+      }
+    },
+    {
+      "key": "persons",
+      "label": "画面人数",
+      "unit": "人",
+      "icon": "👥",
+      "cloud": null,
+      "addr": "0x1002",
+      "kind": "number",
+      "decimals": 0
+    },
+    {
+      "key": "state",
+      "label": "四态状态",
+      "unit": "",
+      "icon": "🚶",
+      "cloud": null,
+      "addr": "0x1000",
+      "kind": "enum",
+      "decimals": 0,
+      "labels": {
+        "0": "正常活动",
+        "1": "卧床休息",
+        "2": "报警",
+        "3": "房间无人"
+      }
+    },
+    {
+      "key": "alert_type",
+      "label": "报警类型",
+      "unit": "",
+      "icon": "🔔",
+      "cloud": null,
+      "addr": "0x1001",
+      "kind": "enum",
+      "decimals": 0,
+      "labels": {
+        "0": "无",
+        "1": "跌倒",
+        "2": "烟雾",
+        "3": "高温"
+      }
+    },
+    {
+      "key": "sleep_hm",
+      "label": "睡眠时长",
+      "unit": "",
+      "icon": "😴",
+      "cloud": null,
+      "addr": "0x1007",
+      "kind": "text",
+      "decimals": 0
+    },
+    {
+      "key": "fall",
+      "label": "跌倒标志",
+      "unit": "",
+      "icon": "🚨",
+      "cloud": null,
+      "addr": "-",
+      "kind": "bool",
+      "decimals": 0,
+      "labels": {
+        "0": "正常",
+        "1": "检测到跌倒"
+      }
+    }
+  ],
+  "fall": {
+    "armed": true,
+    "fire_count": 4,
+    "last_fire_ts": 1795137647.9287045,
+    "last_event_id": 150,
+    "last_result": {
+      "ok": true,
+      "sent": 2,
+      "broker": "ws://47.99.38.207:31884/mqtt"
+    },
+    "last_frames": [
+      "5AA5058228000001",
+      "5AA5058210010001",
+      "5AA5058210000002",
+      "5AA5058200840001"
+    ],
+    "last_detail": "检测到跌倒，请立即查看",
+    "last_big_screen_report": {
+      "ok": true,
+      "level": "critical",
+      "alarms": [
+        {
+          "kind": "fall",
+          "level": "critical",
+          "event_id": 146
+        }
+      ]
+    },
+    "last_rearm_ts": 1795137678.4569192,
+    "last_rearm_detail": "自动复位 30s",
+    "last_rearm_result": {
+      "written": true,
+      "value": 0,
+      "points": 4,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "sent": 2,
+        "broker": "ws://47.99.38.207:31884/mqtt"
+      },
+      "frames": [
+        "5AA5058228000000",
+        "5AA5058210010000",
+        "5AA5058210000000",
+        "5AA5058200840000"
+      ]
+    },
+    "last_rearm_frames": [
+      "5AA5058228000000",
+      "5AA5058210010000",
+      "5AA5058210000000",
+      "5AA5058200840000"
+    ]
+  },
+  "auto_rearm": {
+    "enabled": true,
+    "sec": 30,
+    "remaining": 0
+  },
+  "rtc": {
+    "count": 534,
+    "ok_count": 534,
+    "fail_count": 0,
+    "last_ts": 1795138185.3093436,
+    "last_values": {
+      "hour1": 0,
+      "hour2": 9,
+      "minute1": 2,
+      "minute2": 9,
+      "year": 2026,
+      "month": 11,
+      "day": 20
+    },
+    "last_result": {
+      "ok": true,
+      "sent": 2,
+      "broker": "ws://47.99.38.207:31884/mqtt"
+    },
+    "last_frames": [
+      "5AA5058228500000",
+      "5AA5058229750009",
+      "5AA5058229000002",
+      "5AA5058229250009",
+      "5AA50582295007EA",
+      "5AA505823010000B",
+      "5AA5058230500014"
+    ]
+  },
+  "read": {
+    "count": 584,
+    "ok_count": 584,
+    "fail_count": 0,
+    "last_ts": 1795138183.4066432,
+    "last_duration_ms": 2706,
+    "last_result": {
+      "ok": true,
+      "sent": 2,
+      "received": 0,
+      "waitedMs": 2501,
+      "error": null,
+      "note": "读取命令已下发，等待应答窗口结束",
+      "replyPoints": 0,
+      "subscribe": "/dw/1/tx/3884/28/7078/#"
+    },
+    "last_requests": [
+      {
+        "topic": "/dw/1/rx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+        "payload": "{\"__command_type\":\"READ\",\"temperature\":\"\",\"humidity\":\"\",\"human_detect\":\"\",\"smoke_num\":\"\",\"illuminance\":\"\"}",
+        "kind": "json-read-combined"
+      },
+      {
+        "topic": "/dw/1/rx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/dgus",
+        "payload": "5AA504832000015AA504832100015AA504832300015AA504832450015AA50483270001",
+        "kind": "dgus-read"
+      }
+    ],
+    "replies": 0,
+    "last_values": {},
+    "values": {
+      "temperature": {
+        "value": 20.0,
+        "addr": 8192,
+        "at": "2026-11-20T01:26:36.500Z",
+        "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+        "source": "mqtt-bridge"
+      },
+      "humidity": {
+        "value": 41.0,
+        "addr": 8448,
+        "at": "2026-11-20T01:26:36.547Z",
+        "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+        "source": "mqtt-bridge"
+      },
+      "human_detect": {
+        "value": 1.0,
+        "addr": 8960,
+        "at": "2026-11-20T01:26:36.586Z",
+        "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+        "source": "mqtt-bridge"
+      },
+      "smoke_num": {
+        "value": 254.0,
+        "addr": 9296,
+        "at": "2026-11-20T01:26:36.587Z",
+        "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+        "source": "mqtt-bridge"
+      },
+      "illuminance": {
+        "value": 87.0,
+        "addr": 9984,
+        "at": "2026-11-20T01:26:36.620Z",
+        "topic": "/dw/1/tx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH/json",
+        "source": "mqtt-bridge"
+      }
+    },
+    "last_value_ts": 1795138008.434037,
+    "verdict": "已按 5s 周期下发 READ（2 条报文），本轮 0 点应答：屏未上线或云端无缓存，不伪造数值",
+    "http": {
+      "count": 22,
+      "ok_count": 0,
+      "last_ts": 1795138093.7106147,
+      "last_result": "{'code': 10001, 'message': '您没有权限访问'}",
+      "last_code": 10001
+    }
+  },
+  "publish": {
+    "total": 544,
+    "ok": 544,
+    "fail": 0
+  },
+  "recent_events": [
+    {
+      "id": 150,
+      "ts": 1795137851.201327,
+      "device_id": "1_161910_BtIqBniH",
+      "unit": "322室 zql",
+      "kind": "temp",
+      "level": "critical",
+      "value": 20.0,
+      "detail": "温度 20.0 ℃（阈值 20 报警）（已累计 2 次）",
+      "acked": 0
+    },
+    {
+      "id": 149,
+      "ts": 1795137671.4560652,
+      "device_id": "1_161910_BtIqBniH",
+      "unit": "322室 zql",
+      "kind": "smoke",
+      "level": "critical",
+      "value": 497.0,
+      "detail": "烟雾浓度 497（阈值 260 报警）（已累计 2 次）",
+      "acked": 0
+    },
+    {
+      "id": 148,
+      "ts": 1795137647.543605,
+      "device_id": "cam-zql",
+      "unit": "322室 zql",
+      "kind": "fall",
+      "level": "critical",
+      "value": 77.3,
+      "detail": "检测到跌倒，请立即查看",
+      "acked": 0
+    },
+    {
+      "id": 147,
+      "ts": 1795137582.6264687,
+      "device_id": "cam-zql",
+      "unit": "322室 zql",
+      "kind": "fall",
+      "level": "critical",
+      "value": 77.3,
+      "detail": "检测到跌倒，请立即查看",
+      "acked": 0
+    },
+    {
+      "id": 146,
+      "ts": 1795137553.7829993,
+      "device_id": "screen-link-sim",
+      "unit": "322室 zql",
+      "kind": "fall",
+      "level": "critical",
+      "value": 1.0,
+      "detail": "管理大屏触发跌倒警报",
+      "acked": 0
+    },
+    {
+      "id": 145,
+      "ts": 1795137485.89472,
+      "device_id": "demo-smoke-1795137485871",
+      "unit": "322室 zql",
+      "kind": "smoke",
+      "level": "critical",
+      "value": 520.0,
+      "detail": "烟雾浓度 520（阈值 260 报警）",
+      "acked": 0
+    },
+    {
+      "id": 144,
+      "ts": 1795137481.6940813,
+      "device_id": "1_161910_BtIqBniH",
+      "unit": "322室 zql",
+      "kind": "smoke",
+      "level": "critical",
+      "value": 497.0,
+      "detail": "烟雾浓度 497（阈值 260 报警）",
+      "acked": 0
+    },
+    {
+      "id": 143,
+      "ts": 1795137464.3792968,
+      "device_id": "demo-temp-1795137464357",
+      "unit": "322室 zql",
+      "kind": "temp",
+      "level": "critical",
+      "value": 27.5,
+      "detail": "温度 27.5 ℃（阈值 20 报警）",
+      "acked": 0
+    },
+    {
+      "id": 142,
+      "ts": 1795137426.7163997,
+      "device_id": "1_161910_BtIqBniH",
+      "unit": "322室 zql",
+      "kind": "smoke",
+      "level": "critical",
+      "value": 497.0,
+      "detail": "烟雾浓度 497（阈值 260 报警）（已累计 2 次）",
+      "acked": 0
+    },
+    {
+      "id": 141,
+      "ts": 1795137382.510894,
+      "device_id": "1_161910_BtIqBniH",
+      "unit": "322室 zql",
+      "kind": "smoke",
+      "level": "critical",
+      "value": 496.0,
+      "detail": "烟雾浓度 495（阈值 260 报警）（已累计 8 次）",
+      "acked": 1
+    },
+    {
+      "id": 140,
+      "ts": 1795135732.1225083,
+      "device_id": "1_161910_BtIqBniH",
+      "unit": "322室 zql",
+      "kind": "temp",
+      "level": "critical",
+      "value": 21.0,
+      "detail": "温度 21.0 ℃（阈值 20 报警）",
+      "acked": 1
+    },
+    {
+      "id": 139,
+      "ts": 1795135333.4941146,
+      "device_id": "cam-zql",
+      "unit": "322室 zql",
+      "kind": "fall",
+      "level": "critical",
+      "value": 86.7,
+      "detail": "检测到跌倒，请立即查看",
+      "acked": 1
+    }
+  ],
+  "logs": [
+    {
+      "ts": 1795138152.2992892,
+      "time": "09:29:12",
+      "level": "OK",
+      "msg": "时间同步 下发 7 点 | 帧 5AA50582285000005AA50582297500095AA50582290000025AA50582292500095AA50582295007EA | {\"ok\": true, \"sent\": 2, \"broker\": \"ws://47.99.38.207:31884/mqtt\"}"
+    },
+    {
+      "ts": 1795138153.44395,
+      "time": "09:29:13",
+      "level": "READ",
+      "msg": "定时读取 | 下发 2 条 | /tx 应答 0 条 | 读到 0/5 点 | 2749ms | 已按 5s 周期下发 READ（2 条报文），本轮 0 点应答：屏未上线或云端无缓存，不伪造数值"
+    },
+    {
+      "ts": 1795138157.7467277,
+      "time": "09:29:17",
+      "level": "OK",
+      "msg": "时间同步 下发 7 点 | 帧 5AA50582285000005AA50582297500095AA50582290000025AA50582292500095AA50582295007EA | {\"ok\": true, \"sent\": 2, \"broker\": \"ws://47.99.38.207:31884/mqtt\"}"
+    },
+    {
+      "ts": 1795138158.4165883,
+      "time": "09:29:18",
+      "level": "READ",
+      "msg": "定时读取 | 下发 2 条 | /tx 应答 0 条 | 读到 0/5 点 | 2721ms | 已按 5s 周期下发 READ（2 条报文），本轮 0 点应答：屏未上线或云端无缓存，不伪造数值"
+    },
+    {
+      "ts": 1795138163.2074738,
+      "time": "09:29:23",
+      "level": "OK",
+      "msg": "时间同步 下发 7 点 | 帧 5AA50582285000005AA50582297500095AA50582290000025AA50582292500095AA50582295007EA | {\"ok\": true, \"sent\": 2, \"broker\": \"ws://47.99.38.207:31884/mqtt\"}"
+    },
+    {
+      "ts": 1795138163.4411178,
+      "time": "09:29:23",
+      "level": "READ",
+      "msg": "定时读取 | 下发 2 条 | /tx 应答 0 条 | 读到 0/5 点 | 2743ms | 已按 5s 周期下发 READ（2 条报文），本轮 0 点应答：屏未上线或云端无缓存，不伪造数值"
+    },
+    {
+      "ts": 1795138168.439914,
+      "time": "09:29:28",
+      "level": "READ",
+      "msg": "定时读取 | 下发 2 条 | /tx 应答 0 条 | 读到 0/5 点 | 2742ms | 已按 5s 周期下发 READ（2 条报文），本轮 0 点应答：屏未上线或云端无缓存，不伪造数值"
+    },
+    {
+      "ts": 1795138168.6430507,
+      "time": "09:29:28",
+      "level": "OK",
+      "msg": "时间同步 下发 7 点 | 帧 5AA50582285000005AA50582297500095AA50582290000025AA50582292500095AA50582295007EA | {\"ok\": true, \"sent\": 2, \"broker\": \"ws://47.99.38.207:31884/mqtt\"}"
+    },
+    {
+      "ts": 1795138173.4454675,
+      "time": "09:29:33",
+      "level": "READ",
+      "msg": "定时读取 | 下发 2 条 | /tx 应答 0 条 | 读到 0/5 点 | 2747ms | 已按 5s 周期下发 READ（2 条报文），本轮 0 点应答：屏未上线或云端无缓存，不伪造数值"
+    },
+    {
+      "ts": 1795138174.0838985,
+      "time": "09:29:34",
+      "level": "OK",
+      "msg": "时间同步 下发 7 点 | 帧 5AA50582285000005AA50582297500095AA50582290000025AA50582292500095AA50582295007EA | {\"ok\": true, \"sent\": 2, \"broker\": \"ws://47.99.38.207:31884/mqtt\"}"
+    },
+    {
+      "ts": 1795138178.4404037,
+      "time": "09:29:38",
+      "level": "READ",
+      "msg": "定时读取 | 下发 2 条 | /tx 应答 0 条 | 读到 0/5 点 | 2741ms | 已按 5s 周期下发 READ（2 条报文），本轮 0 点应答：屏未上线或云端无缓存，不伪造数值"
+    },
+    {
+      "ts": 1795138179.6068835,
+      "time": "09:29:39",
+      "level": "OK",
+      "msg": "时间同步 下发 7 点 | 帧 5AA50582285000005AA50582297500095AA50582290000025AA50582292500095AA50582295007EA | {\"ok\": true, \"sent\": 2, \"broker\": \"ws://47.99.38.207:31884/mqtt\"}"
+    },
+    {
+      "ts": 1795138183.4066432,
+      "time": "09:29:43",
+      "level": "READ",
+      "msg": "定时读取 | 下发 2 条 | /tx 应答 0 条 | 读到 0/5 点 | 2706ms | 已按 5s 周期下发 READ（2 条报文），本轮 0 点应答：屏未上线或云端无缓存，不伪造数值"
+    },
+    {
+      "ts": 1795138185.3083417,
+      "time": "09:29:45",
+      "level": "OK",
+      "msg": "时间同步 下发 7 点 | 帧 5AA50582285000005AA50582297500095AA50582290000025AA50582292500095AA50582295007EA | {\"ok\": true, \"sent\": 2, \"broker\": \"ws://47.99.38.207:31884/mqtt\"}"
+    }
+  ],
+  "config": {
+    "type_addr": "0x2800",
+    "type_identifier": "type",
+    "auto_rearm_sec": 30,
+    "rtc_interval_sec": 5,
+    "rtc_addrs": [
+      "0x2850",
+      "0x2975",
+      "0x2900",
+      "0x2925",
+      "0x2950",
+      "0x3010",
+      "0x3050"
+    ],
+    "rx_base": "/dw/1/rx/3884/28/7078/781c3c826b5d/1_161910_BtIqBniH",
+    "read_enabled": true,
+    "read_interval_sec": 5,
+    "read_http_interval_sec": 130,
+    "read_points": [
+      {
+        "identifier": "temperature",
+        "addr": "0x2000",
+        "key": "temp",
+        "label": "环境温度",
+        "unit": "℃"
+      },
+      {
+        "identifier": "humidity",
+        "addr": "0x2100",
+        "key": "humidity",
+        "label": "环境湿度",
+        "unit": "%RH"
+      },
+      {
+        "identifier": "human_detect",
+        "addr": "0x2300",
+        "key": "human_detect",
+        "label": "人体识别",
+        "unit": ""
+      },
+      {
+        "identifier": "smoke_num",
+        "addr": "0x2450",
+        "key": "smoke",
+        "label": "烟雾数值",
+        "unit": ""
+      },
+      {
+        "identifier": "illuminance",
+        "addr": "0x2700",
+        "key": "illuminance",
+        "label": "光照强度",
+        "unit": "lux"
+      }
+    ]
+  }
+}
